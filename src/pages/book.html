@@ -1,0 +1,87 @@
+{"title":"Book a Free Walkthrough o Humingi ng Free Sample Page | Pahina Builder Suite","desc":"Mag-book ng libreng Pahina Builder Suite walkthrough (Monday to Friday, 1 PM to 5 PM), o humingi ng free sample website, sales funnel o sales page para sa business mo.","page":"book","path":"/book","tail":"start-project.html"}
+<section class="phero">
+  <div class="narrow">
+    <span class="eyebrow rv">Book a demo</span>
+    <h1 class="h1 rv d1">Gusto mo munang <span class="serif gt">makita bago bumili?</span> Sige.</h1>
+    <p class="lead rv d2" style="margin:0 auto">Dalawang paraan para makasiguro ka, parehong libre. Walang pressure, walang hard sell.</p>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap g2" style="align-items:start">
+    <div class="glass card rv" id="walkthrough">
+      <span class="ic-box">{{i:cal}}</span>
+      <h2 class="h3" style="margin-bottom:8px">Option 1: Free personal walkthrough</h2>
+      <p class="mut" style="margin-bottom:22px">Ipapakita namin kung paano gumawa ng website mula umpisa hanggang publish, at sasagutin ang mga tanong mo. Available <b>Monday to Friday, 1 PM to 5 PM</b>. Kukumpirmahin namin ang schedule mo sa text o email.</p>
+      <form class="form" id="fc-booking-form" novalidate>
+        <div class="full"><label for="fc-booking-name">Buong pangalan</label><input required type="text" id="fc-booking-name" autocomplete="name"></div>
+        <div><label for="fc-booking-phone">Mobile number</label><input required type="tel" id="fc-booking-phone" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxxx"></div>
+        <div><label for="fc-booking-email">Email (optional)</label><input type="email" id="fc-booking-email" autocomplete="email"></div>
+        <div class="full"><label for="fc-booking-service">Ano ang gusto mong pag-usapan?</label>
+          <select required id="fc-booking-service"><option value="">Pumili</option><option>Free Pahina Builder Suite walkthrough</option><option>Tanong bago bumili</option><option>White Label License inquiry</option><option>Setup help (buyer na ako)</option></select></div>
+        <div class="full"><label for="fc-booking-date">Gustong petsa</label><input required type="date" id="fc-booking-date"></div>
+        <div class="full"><label>Gustong oras</label><div class="slots" id="fc-booking-slots"><span class="small">Pumili muna ng petsa para makita ang available times.</span></div><input type="hidden" id="fc-booking-time"></div>
+        <div class="full"><label for="fc-booking-notes">Notes (optional)</label><textarea id="fc-booking-notes" rows="3" placeholder="Hal. VA ako, gusto kong mag-offer ng websites sa restaurants"></textarea></div>
+        <div class="full"><button type="submit" id="fc-booking-submit" class="btn btn-block">I-request ang walkthrough</button><p id="fc-booking-status" class="status"></p></div>
+      </form>
+    </div>
+
+    <div class="glass card rv d1" id="sample" style="border-color:rgba(164,139,255,.45)">
+      <span class="ic-box">{{i:wand}}</span>
+      <h2 class="h3" style="margin-bottom:8px">Option 2: Free sample page para sa business mo</h2>
+      <p class="mut" style="margin-bottom:18px">Sagutin ang guided questions tungkol sa business o offer mo. Gagawan ka namin ng <b>sample website, sales funnel o sales page</b> gamit ang Pahina Builder Suite, para makita mo mismo ang kaya nito.</p>
+      <ul class="checks" style="margin-bottom:24px">
+        <li>{{i:check}}<span>Mga 15 minuto, at nase-save habang sumasagot ka</span></li>
+        <li>{{i:check}}<span>Pagkatapos, isang tap lang para i-send sa email namin</span></li>
+        <li>{{i:check}}<span>Ang preview ay available nang 3 araw. Kung gusto mo, pwede mong kunin ang Suite para gawin pa ang marami</span></li>
+      </ul>
+      <button type="button" class="btn btn-block" data-fc-sap>Simulan ang free sample request{{i:arrow}}</button>
+      <div class="divider" style="margin:28px 0"></div>
+      <h3 style="font-size:1.05rem;margin-bottom:10px">Mas gusto mong mag-chat?</h3>
+      <p class="mut" style="font-size:15px;margin-bottom:16px">Ang Pahina AI ay sumasagot 24/7 tungkol sa features, presyo at setup.</p>
+      <div class="cta-row"><a class="btn btn-ghost" href="#" data-chat>{{i:msg}}Chat with Pahina AI</a><a class="btn btn-ghost" href="https://www.messenger.com/t/118441451362301/" target="_blank" rel="noopener">Messenger</a></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap"><div class="band rv">
+    <span class="eyebrow">Sigurado ka na?</span>
+    <h2 class="h2">Hindi mo kailangang maghintay ng schedule. <span class="serif gt">Pwede ka nang magsimula ngayon.</span></h2>
+    <p class="lead">Automatic ang access pagkabayad: app link, Master Guide at license key sa email mo. At protektado ka ng fix-first guarantee.</p>
+    <div class="cta-row" style="justify-content:center">{{cta:Kunin ang Suite · ₱3,495}}</div>
+  </div></div>
+</section>
+
+<script>
+/* Walkthrough booking: same Google Apps Script as before (saves to Levi's Sheet, checks taken times) */
+(function(){
+var form=document.getElementById('fc-booking-form');if(!form)return;
+var SLOTS=['1:00 PM','2:00 PM','3:00 PM','4:00 PM'],DAYS=[1,2,3,4,5],CAP=1,HOOK="https://script.google.com/macros/s/AKfycbwtdZTqdAWguO4quXBwLpxLfKUVCdQql7YiKm3IZpdiAX5FDjqwi3XDqe2t_Z-hA1Y/exec";
+var status=document.getElementById('fc-booking-status'),di=document.getElementById('fc-booking-date'),box=document.getElementById('fc-booking-slots'),tv=document.getElementById('fc-booking-time');
+var td=new Date();td.setMinutes(td.getMinutes()-td.getTimezoneOffset());di.min=td.toISOString().slice(0,10);
+function mins(s){var m=String(s).trim().match(/^(\d{1,2})(?::(\d{2}))?\s*([ap])?\.?m?\.?$/i);if(!m)return -1;var h=+m[1]%12,mm=+(m[2]||0);if(m[3]){if(/p/i.test(m[3]))h+=12;}else{h=+m[1];}return h*60+mm;}
+function paint(taken,date){box.innerHTML='';var now=new Date(),isToday=date===di.min,nowM=now.getHours()*60+now.getMinutes(),any=false;
+SLOTS.forEach(function(s){var m=mins(s),full=m>=0&&(taken[m]||0)>=CAP,past=isToday&&m<=nowM;var b=document.createElement('button');b.type='button';b.textContent=s+(full?' (booked)':'');b.disabled=full||past;if(!b.disabled)any=true;
+b.onclick=function(){[].forEach.call(box.children,function(x){x.classList&&x.classList.remove('on');});b.classList.add('on');tv.value=s;status.textContent='';};box.appendChild(b);});
+if(!any){box.innerHTML='<span class="small">Wala nang available na oras sa araw na ito. Pumili ng ibang petsa.</span>';}}
+function load(date,cb){var done=false,to=setTimeout(function(){if(!done){done=true;cb({});}},6000);
+fetch(HOOK+'?action=taken&date='+encodeURIComponent(date)).then(function(r){return r.json();}).then(function(j){if(done)return;done=true;clearTimeout(to);cb((j&&j.taken)||{});}).catch(function(){if(done)return;done=true;clearTimeout(to);cb({});});}
+di.addEventListener('change',function(){tv.value='';var d=di.value;if(!d)return;
+if(DAYS.indexOf(new Date(d+'T12:00:00').getDay())<0){box.innerHTML='<span class="small">Monday to Friday lang ang walkthroughs. Pumili ng ibang petsa.</span>';return;}
+box.innerHTML='<span class="small">Tinitingnan ang available times...</span>';load(d,function(t){if(di.value===d)paint(t,d);});});
+form.addEventListener('submit',function(e){e.preventDefault();
+var nm=document.getElementById('fc-booking-name').value.trim(),ph=document.getElementById('fc-booking-phone').value.trim(),sv=document.getElementById('fc-booking-service').value,dd=di.value;
+status.style.color='#ff9aab';
+if(!nm||!ph||!sv||!dd){status.textContent='Pakikumpleto ang pangalan, number, topic at petsa.';return;}
+if(DAYS.indexOf(new Date(dd+'T12:00:00').getDay())<0){status.textContent='Monday to Friday lang ang walkthroughs.';return;}
+if(!tv.value){status.textContent='Pumili ng oras.';return;}
+var btn=document.getElementById('fc-booking-submit');btn.disabled=true;btn.textContent='Ipinapadala...';
+var payload={name:nm,phone:ph,service:sv,email:document.getElementById('fc-booking-email').value.trim(),date:dd,time:tv.value,notes:document.getElementById('fc-booking-notes').value.trim(),type:'booking_request',source:"Pahina Builder Suite"};
+fetch(HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(function(){
+form.style.display='none';var ok=document.createElement('div');ok.className='helps';ok.style.marginTop='0';ok.innerHTML='<b>Salamat, '+nm.replace(/[<>&"]/g,'')+'!</b> Natanggap na namin ang request mo para sa '+dd+', '+tv.value+'. Kukumpirmahin namin sa text o email. Habang naghihintay, pwede mong i-try ang chat ng Pahina AI.';form.parentNode.insertBefore(ok,form.nextSibling);
+try{if(window.gtag)gtag('event','generate_lead',{method:'walkthrough_booking'});}catch(err){}
+}).catch(function(){btn.disabled=false;btn.textContent='I-request ang walkthrough';status.textContent='May problema sa pag-send. Pakisubukan ulit, o mag-message sa Messenger.';});
+});
+})();
+</script>

@@ -23,6 +23,12 @@
 
 ## Key links
 - Sales page: https://pahinabuilderpage.vercel.app/
+- Pro website samples (live demos): https://pahinabuilderpage.vercel.app/showcase
+- Features: https://pahinabuilderpage.vercel.app/features
+- Business tools (Book, Orders + Stock, Pahina AI, CRM, Store, PAHINA CARD, Invites, Connect): https://pahinabuilderpage.vercel.app/suite
+- Pricing and inclusions: https://pahinabuilderpage.vercel.app/pricing
+- Book a free walkthrough or request a free sample page: https://pahinabuilderpage.vercel.app/book
+- FAQ: https://pahinabuilderpage.vercel.app/faq
 - Buy Pahina Builder Suite: https://digitera-storefront.vercel.app/#pahina-builder-suite
 - Master Guide: https://pahinabuilderguide38.vercel.app/
 - Contact on Messenger: https://www.messenger.com/t/118441451362301
