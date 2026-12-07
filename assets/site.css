@@ -198,7 +198,7 @@ mark{background:linear-gradient(transparent 58%,rgba(164,139,255,.38) 58%);color
 .device{position:relative;margin:0 auto;border-radius:14px;overflow:hidden;background:#0b0a16;border:1px solid var(--bd2);transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s;box-shadow:0 40px 90px -40px rgba(91,60,255,.7)}
 .device.desk{width:100%;aspect-ratio:16/10}
 .device.mob{width:min(330px,100%);aspect-ratio:9/18.5;border-radius:34px;border:8px solid #1b1830;box-shadow:0 0 0 1px var(--bd2),0 40px 90px -30px rgba(91,60,255,.7)}
-.device iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.device iframe{position:absolute;left:0;top:0;border:0;max-width:none;max-height:none;transform-origin:0 0;background:#fff}
 .device .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;background:radial-gradient(circle at 50% 40%,rgba(139,108,255,.25),transparent 60%)}
 .device .ld:before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#a48bff;animation:spin 1s linear infinite;margin-bottom:60px}
 @keyframes spin{to{transform:rotate(360deg)}}

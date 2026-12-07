@@ -1,8 +1,47 @@
 [
- {"short":"Velluto · Italian","name":"Velluto Cucina Italiana","type":"Restaurant website · 7 pages","url":"https://velluto-demo-fawn.vercel.app/","pro":"Pro template: Italian Pizza Pro","blurb":"Isang fine-dining restaurant site na parang ginastusan ng malaking agency. Pero ang totoong bida: kumikita ito habang tulog ang owner.","points":["124-dish menu na may search at Add to order","4-step table reservation na may deposit QR at receipt upload","Orders at bookings diretso sa Google Sheet, may email alert","Owner View dashboard (demo PIN 2468) at dark/light mode"]},
- {"short":"Dalbit · Café","name":"Dalbit Café","type":"Café and milk tea website","url":"https://dalbit-cafe.vercel.app/","pro":"Pro template: Milk Tea Pro","blurb":"Ginawa para sa Gen Z na customer: may galaw, may kulay, at isang tap lang ay naka-order na.","points":["Flavor switcher: 12 flavors na umiikot ang cup","72-item menu na may size, flavor at cart","Order ref at order flow papunta sa owner","Owner View at dark/light mode"]},
- {"short":"Aurum & Oak · Realty","name":"Aurum & Oak Realty","type":"Real estate website · 10 pages","url":"https://aurum-oak-realty.vercel.app/","pro":"Pro template: Real Estate Pro","blurb":"Premium real estate site na may sariling AI concierge na naghahanap ng bahay para sa buyer at kumukuha ng lead.","points":["AI Concierge chatbot na sumasagot sa English o Taglish","Property search na may filters at map view","Viewing scheduler, valuation at financing calculator","Agent View: leads pipeline at CSV export"]},
- {"short":"Sinag Cove · Resort","name":"Sinag Cove Resort","type":"Resort and staycation website","url":"https://sinagcove.vercel.app/","pro":"Pro template: Resort & Restaurant Pro","blurb":"Resort site na nagbebenta ng experience: rooms, rates at booking sa iisang malinis na flow.","points":["Rooms at rates na may photos","Booking request flow","Mobile-first, mabilis mag-load","Built-in chat para sa inquiries"]},
- {"short":"Maison Aurea · Salon","name":"Maison Aurea","type":"Salon booking website","url":"https://maison-aurea-tau.vercel.app/","pro":"Booking powered by Pahina Book","blurb":"Salon site kung saan ang client mismo ang pumipili ng service, stylist at oras. Wala nang paulit-ulit na \"available po ba kayo?\" sa chat.","points":["Pick service, staff at time slot","Deposit, full o pay-later na options","Booking calendar para sa owner","Reports at promo codes sa Pahina Book"]},
- {"short":"Veloce · Showroom","name":"Veloce Motors","type":"Luxury car showroom website","url":"https://velocemotors-iota.vercel.app/","pro":"","blurb":"High-ticket showroom site: kapag mahal ang binebenta, dapat mukhang mahal din ang website.","points":["Car finder","Financing calculator","Test drive booking","Cinematic na design"]}
+ {
+  "short": "Velluto · Italian",
+  "name": "Velluto Cucina Italiana",
+  "type": "Restaurant website · 7 pages",
+  "url": "https://velluto-demo-fawn.vercel.app/",
+  "pro": "Pro template: Italian Pizza Pro",
+  "blurb": "Isang fine-dining restaurant site na parang ginastusan ng malaking agency. Pero ang totoong bida: kumikita ito habang tulog ang owner.",
+  "points": [
+   "7 pages: Home, Our Story, Menu, Chef's Corner, Gallery, Reservations, Visit Us",
+   "124-dish menu na may search at Add to order",
+   "4-step table reservation na may deposit QR at receipt upload",
+   "Bookings at orders diretso sa Google Sheet, may email alert",
+   "Owner View dashboard (demo PIN 2468) at dark/light mode"
+  ]
+ },
+ {
+  "short": "Dalbit · Café",
+  "name": "Dalbit Café",
+  "type": "Café and milk tea website · 4 pages",
+  "url": "https://dalbit-cafe.vercel.app/",
+  "pro": "Pro template: Milk Tea Pro",
+  "blurb": "Ginawa para sa Gen Z na customer: may galaw, may kulay, at isang tap lang ay naka-order na.",
+  "points": [
+   "Home, Menu & order, Visit at Owner View",
+   "Flavor switcher: 12 flavors na umiikot ang cup",
+   "72-item menu na may size, flavor at cart",
+   "Order ref at order flow papunta sa owner",
+   "Dark/light mode at chat assistant"
+  ]
+ },
+ {
+  "short": "Aurum & Oak · Realty",
+  "name": "Aurum & Oak Realty",
+  "type": "Real estate website · 10 pages",
+  "url": "https://aurum-oak-realty.vercel.app/",
+  "pro": "Pro template: Real Estate Pro",
+  "blurb": "Premium real estate site na may sariling AI concierge na naghahanap ng bahay para sa buyer at kumukuha ng lead.",
+  "points": [
+   "10 pages: listings, property details, sell, financing, agents at iba pa",
+   "AI Concierge na sumasagot sa English o Taglish at kumukuha ng lead",
+   "Property search na may filters at map view",
+   "Viewing scheduler, valuation at financing calculator",
+   "Agent View: leads pipeline at CSV export"
+  ]
+ }
 ]

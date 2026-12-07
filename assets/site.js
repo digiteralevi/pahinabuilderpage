@@ -77,7 +77,7 @@
       var dm = demos[cur]; dev.innerHTML = '<div class="ld">Loading the live website...</div>';
       frame = d.createElement('iframe'); frame.loading = 'lazy'; frame.title = dm.name + ' live preview'; frame.src = dm.url;
       frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-      frame.onload = function () { var l = $('.ld', dev); l && l.remove(); };
+      frame.onload = function () { var l = $('.ld', dev); l && l.remove(); fit(); };
       dev.appendChild(frame); fit();
     }
     function paintInfo() {
@@ -95,6 +95,7 @@
     var ob = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !started) { started = true; load(); ob.disconnect(); } }, { rootMargin: '300px' });
     ob.observe(root);
     addEventListener('resize', fit);
+    if ('ResizeObserver' in W) new ResizeObserver(fit).observe(dev);
   });
 
   /* Pahina AI chat (Levi's own live bot) — loads only when opened */
