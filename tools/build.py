@@ -74,11 +74,15 @@ def cta(text=None, cls='btn btn-lg'):
     return '<a class="%s" href="https://digitera-storefront.vercel.app/#pahina-builder-suite" data-checkout data-fc-cta>%s%s</a>' % (cls, html.escape(t), icon('arrow'))
 
 def showcase(n):
-    demos = json.loads(rd('partials/demos.json'))
-    if n != 'all':
-        demos = demos[:int(n)]
+    mob = ''
+    if n == 'invites':
+        demos = json.loads(rd('partials/invites.json')); mob = ' data-default="mob"'
+    else:
+        demos = json.loads(rd('partials/demos.json'))
+        if n != 'all':
+            demos = demos[:int(n)]
     data = json.dumps(demos, ensure_ascii=False).replace('</', '<\\/')
-    return ('<div class="sc" data-showcase><div class="sc-tabs" role="tablist" aria-label="Pro website samples"></div>'
+    return ('<div class="sc" data-showcase' + mob + '><div class="sc-tabs" role="tablist" aria-label="Pro website samples"></div>'
             '<div class="sc-stage"><div class="sc-view glass"><div class="sc-ctrl"><span class="small">Live website ito. Pwede mong i-scroll at i-click.</span>'
             '<div class="seg"><button type="button" data-mode="desk" aria-pressed="true">{{i:monitor}}Desktop</button><button type="button" data-mode="mob" aria-pressed="false">{{i:phone}}Mobile</button></div></div>'
             '<div class="device desk"><div class="ld">Loading the live website...</div></div></div>'

@@ -84,13 +84,13 @@
       var dm = demos[cur];
       info.innerHTML = '<span class="tag">' + dm.type + '</span><h3>' + dm.name + '</h3>' + (dm.pro ? '<span class="pro">' + dm.pro + '</span>' : '') + '<p>' + dm.blurb + '</p><ul class="checks">' +
         dm.points.map(function (p) { return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>' + p + '</span></li>'; }).join('') +
-        '</ul><a class="btn btn-ghost" href="' + dm.url + '" target="_blank" rel="noopener" data-demo-open>Buksan ang buong website<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>';
+        '</ul><a class="btn btn-ghost" href="' + dm.url + '" target="_blank" rel="noopener" data-demo-open>' + (dm.cta || 'Buksan ang buong website') + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>';
     }
     function show(i) { cur = i; $$('.sc-tab', tabs).forEach(function (t, k) { t.setAttribute('aria-selected', k === i); }); paintInfo(); if (started) load(); }
     $$('.seg button', root).forEach(function (b) {
       b.onclick = function () { mode = b.getAttribute('data-mode'); $$('.seg button', root).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); dev.className = 'device ' + mode; setTimeout(fit, 30); setTimeout(fit, 560); };
     });
-    if (matchMedia('(max-width:640px)').matches) { var mb = $('.seg button[data-mode=mob]', root); if (mb) { mode = 'mob'; dev.className = 'device mob'; $$('.seg button', root).forEach(function (x) { x.setAttribute('aria-pressed', x === mb); }); } }
+    if (root.getAttribute('data-default') === 'mob' || matchMedia('(max-width:640px)').matches) { var mb = $('.seg button[data-mode=mob]', root); if (mb) { mode = 'mob'; dev.className = 'device mob'; $$('.seg button', root).forEach(function (x) { x.setAttribute('aria-pressed', x === mb); }); } }
     paintInfo();
     var ob = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !started) { started = true; load(); ob.disconnect(); } }, { rootMargin: '300px' });
     ob.observe(root);
