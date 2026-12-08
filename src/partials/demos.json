@@ -43,5 +43,20 @@
    "Viewing scheduler, valuation at financing calculator",
    "Agent View: leads pipeline at CSV export"
   ]
+ },
+ {
+  "short": "Lumina Grace · School",
+  "name": "Lumina Grace Christian School",
+  "type": "School website · 12 pages",
+  "url": "https://lumina-grace-school.vercel.app/",
+  "pro": "Para sa schools · may School Pro sa app",
+  "blurb": "Website ng school na sumasagot sa tanong ng magulang bago pa sila tumawag. Magkano, ano ang kailangan, kailan puwedeng bumisita: nandito na lahat.",
+  "points": [
+   "12 pages: Home, Academics, Admissions, Parents' Corner, Gallery at iba pa",
+   "Fee estimator: level, payment plan at discount, kita agad ang babayaran",
+   "Online enrollment inquiry, campus tour booking at receipt upload",
+   "Admissions Assistant na sumasagot sa English o Taglish at kumukuha ng lead",
+   "Admin View (demo PIN 2468): inquiries, tours, payments at CSV export"
+  ]
  }
 ]
