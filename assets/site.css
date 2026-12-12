@@ -338,10 +338,10 @@ mark{background:linear-gradient(transparent 58%,rgba(164,139,255,.38) 58%);color
 @keyframes ping{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
 .pa-tip{position:absolute;right:70px;bottom:10px;width:max-content;max-width:230px;padding:10px 14px;border-radius:14px 14px 4px 14px;background:#fff;color:#1b1630;font-size:13.5px;font-weight:600;box-shadow:0 14px 34px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(6px);transition:.4s;pointer-events:none}
 .pa-tip.show{opacity:1;transform:none}
-.pa-box{position:absolute;right:0;bottom:76px;width:370px;max-width:calc(100vw - 32px);height:min(560px,calc(100vh - 120px));border-radius:22px;overflow:hidden;display:none;flex-direction:column;background:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.2)}
+.pa-box{position:absolute;right:0;bottom:76px;width:410px;max-width:calc(100vw - 24px);height:min(760px,calc(100vh - 96px));border-radius:22px;overflow:hidden;display:none;flex-direction:column;background:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.2)}
 .pa-box.open{display:flex}
-.pa-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(120deg,#6d4dff,#5b7cff);color:#fff}
-.pa-head img{width:34px;height:34px;border-radius:10px}
+.pa-head{display:flex;align-items:center;gap:10px;padding:7px 12px;background:linear-gradient(120deg,#6d4dff,#5b7cff);color:#fff}
+.pa-head img{width:26px;height:26px;border-radius:8px}
 .pa-head b{font-size:14.5px}
 .pa-head small{display:block;color:rgba(255,255,255,.8);font-size:11.5px}
 .pa-head button{margin-left:auto;background:rgba(255,255,255,.15);border:0;color:#fff;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:18px}
@@ -377,3 +377,5 @@ mark{background:linear-gradient(transparent 58%,rgba(164,139,255,.38) 58%);color
 .next-steps{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:14px;text-align:left}
 .next-steps li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:18px;border-radius:16px;background:var(--gl);border:1px solid var(--bd)}
 .next-steps li:before{content:counter(n);width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--grad);font-weight:800}
+
+@media (max-width:560px){.pa-box{position:fixed;right:8px;left:8px;bottom:86px;width:auto;max-width:none;height:calc(100vh - 110px)}}
