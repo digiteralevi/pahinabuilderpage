@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aetheria travel demo</title>
+<meta name="claude:search" content="A sample travel agency website with an interactive 3D dotted globe in the hero that turns when you drag it and follows the mouse. Visitors browse trips, compare packages, book a trip in three steps or send an inquiry, and the owner opens a PIN-locked dashboard to manage bookings, inquiries and trip prices. Dark night-sky design with cyan accents, like a premium travel booking site.">
+<meta name="description" content="Aetheria Voyages plans your trip end to end: flights, hotels, tours and visa help, booked in one place.">
+<meta name="theme-color" content="#050b18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b18;--bg2:#081226;--panel:#0c1830;--panel2:#10203d;--line:rgba(148,178,220,.16);--ink:#eaf1fb;--muted:#9fb0c8;--dim:#6f819c;--cy:#22d3ee;--cy2:#67e8f9;--ind:#8b9cf9;--sun:#fbbf77;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--r:20px;--f:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--d:'Plus Jakarta Sans','Inter',system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--d);letter-spacing:-.02em;margin:0;line-height:1.08}
+h1{font-size:clamp(36px,5.6vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.band{padding-block:clamp(56px,8vw,104px)}
+.muted{color:var(--muted)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:#c4d1e4;max-width:60ch}
+.kick{color:var(--cy);font-weight:600;font-size:14px;margin-bottom:12px;display:block}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:32px}
+.sec-head p{max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:14px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;transition:transform .25s,background .25s,border-color .25s,box-shadow .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-p{background:var(--cy);color:#04131f;box-shadow:0 10px 30px -10px rgba(34,211,238,.6)}
+.btn-p:hover{background:var(--cy2);transform:translateY(-2px)}
+.btn-g{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink)}
+.btn-g:hover{border-color:rgba(103,232,249,.5);background:rgba(34,211,238,.08)}
+.btn-s{min-height:44px;padding:0 16px;font-size:14px;border-radius:12px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(5,11,24,.72);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand b{font-family:var(--d);font-weight:800;font-size:18px;letter-spacing:.02em;display:block;line-height:1}
+.brand small{display:block;font-size:12px;color:var(--cy);margin-top:3px}
+.mark{width:36px;height:36px;border-radius:11px;background:radial-gradient(circle at 35% 30%,#7ff0ff,#16b6d4 45%,#173a8a);display:grid;place-items:center;box-shadow:0 6px 20px -6px rgba(34,211,238,.7)}
+.mark svg{width:20px;height:20px;stroke:#04131f;stroke-width:2;fill:none}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:10px 13px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.nav a.on{color:var(--ink);background:rgba(34,211,238,.12)}
+.top .btn-p{min-height:42px;padding:0 16px;font-size:14px}
+.own{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);display:grid;place-items:center;flex:none}
+.own:hover,.own.on{color:var(--cy);border-color:rgba(34,211,238,.45)}
+.menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;place-items:center;margin-left:auto}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(3,7,16,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none}
+.sheet.open{display:block}
+.sheet nav{position:absolute;top:0;right:0;width:min(86vw,340px);height:100%;background:var(--bg2);border-left:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top)) 18px 24px;display:flex;flex-direction:column;gap:4px;animation:slide .3s cubic-bezier(.2,.8,.2,1)}
+.sheet nav a{padding:14px 14px;border-radius:12px;text-decoration:none;font-weight:600;font-size:17px;color:var(--muted)}
+.sheet nav a.on{color:var(--ink);background:rgba(34,211,238,.12)}
+.sheet .x{align-self:flex-end;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;margin-bottom:8px}
+@keyframes slide{from{transform:translateX(30px);opacity:0}}
+@media(max-width:960px){.nav,.top .btn-p{display:none}.menu{display:grid}}
+
+/* pages */
+.page{display:none}
+.page.on{display:block;animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.ph{padding-block:clamp(40px,6vw,72px) 8px}
+.ph h1{font-size:clamp(34px,4.6vw,54px);max-width:18ch}
+.ph .lead{margin-top:14px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 75% 40%,rgba(30,64,140,.35),transparent 60%),radial-gradient(800px 500px at 10% 90%,rgba(34,211,238,.08),transparent 60%),var(--bg)}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 28% 72%,#fff6,transparent),radial-gradient(1.5px 1.5px at 42% 12%,#cfefff,transparent),radial-gradient(1px 1px at 63% 84%,#fff7,transparent),radial-gradient(1px 1px at 82% 14%,#fff8,transparent),radial-gradient(1.5px 1.5px at 92% 58%,#bfe9ff,transparent),radial-gradient(1px 1px at 52% 46%,#fff5,transparent),radial-gradient(1px 1px at 6% 52%,#fff6,transparent),radial-gradient(1px 1px at 74% 36%,#fff5,transparent),radial-gradient(1px 1px at 35% 92%,#fff6,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:24px;min-height:min(820px,calc(100svh - 68px));padding-block:32px}
+.hero-copy{position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:99px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.28);color:#bff4fc;font-size:13px;font-weight:600;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 0 rgba(34,211,238,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+.hero h1 span{display:block;color:#9fe9f6}
+.hero .lead{margin-top:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.chips{display:flex;gap:8px;margin-top:30px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:rgba(12,24,48,.7);color:var(--muted);font-weight:600;font-size:14px;transition:all .25s}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.chip:hover{color:var(--ink);border-color:rgba(103,232,249,.4)}
+.chip.on{color:#04131f;background:var(--cy);border-color:var(--cy)}
+.chip.on i{background:#04131f}
+.chips-lab{font-size:13px;color:var(--dim);margin-top:26px}
+.chips-lab+.chips{margin-top:8px}
+.globe{position:relative;height:min(680px,78vh);min-height:420px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.globe.drag{cursor:grabbing}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);background:rgba(5,11,24,.6);border:1px solid var(--line);padding:7px 13px;border-radius:99px;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+.hint .ico{width:16px;height:16px}
+.globe.used .hint{opacity:0}
+.gcard{position:absolute;right:4%;bottom:16%;width:min(300px,82%);padding:16px;border-radius:18px;background:rgba(10,20,42,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(103,232,249,.25);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);z-index:3;transition:opacity .35s,transform .35s}
+.gcard.hide{opacity:0;transform:translateY(10px);pointer-events:none}
+.gcard .row{display:flex;gap:12px;align-items:center}
+.gcard .thumb{width:58px;height:58px;border-radius:12px;overflow:hidden;flex:none}
+.gcard small{color:var(--cy);font-weight:600;font-size:13px}
+.gcard h4{font-size:17px;margin-top:2px}
+.gcard p{font-size:14px;color:var(--muted);margin-top:10px}
+.gcard p b{color:var(--ink);font-size:17px;font-family:var(--d)}
+.gcard .btn{width:100%;margin-top:12px;min-height:44px}
+@media(max-width:960px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:8px 48px;gap:0}
+ .globe{order:-1;height:clamp(330px,52vh,440px);min-height:0;margin-inline:-20px}
+ .gcard{left:12px;right:12px;bottom:10px;width:auto;padding:12px 14px}
+ .gcard p{margin-top:8px;font-size:13px}
+ .gcard .thumb{width:46px;height:46px}
+ .hint{bottom:auto;top:10px}
+ .pill{margin-bottom:16px}
+}
+
+/* trust strip */
+.strip{border-block:1px solid var(--line);background:var(--bg2)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip div.it{display:flex;gap:14px;align-items:flex-start;padding:24px 20px 24px 0}
+.strip div.it+div.it{padding-left:20px;border-left:1px solid var(--line)}
+.strip .ico{color:var(--cy);width:24px;height:24px;margin-top:2px}
+.strip b{display:block;font-size:15px}
+.strip span{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div.it:nth-child(3){padding-left:0;border-left:0}.strip div.it:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:520px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.strip div.it,.strip div.it+div.it{padding:18px 0;border-left:0}.strip div.it+div.it{border-top:1px solid var(--line)}}
+
+/* trip cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px)/3);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+@media(max-width:960px){.rail{grid-auto-columns:46%}}
+@media(max-width:620px){.rail{grid-auto-columns:84%}}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;display:grid;place-items:center}
+.arrows button:hover{border-color:rgba(103,232,249,.5);color:var(--cy)}
+.trip{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.trip:hover{transform:translateY(-6px);border-color:rgba(103,232,249,.35);box-shadow:0 30px 60px -30px rgba(34,211,238,.35)}
+.scene{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b2340}
+.scene svg,.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.trip:hover .scene svg,.trip:hover .scene img{transform:scale(1.05)}
+.tag{position:absolute;left:12px;top:12px;padding:6px 11px;border-radius:99px;background:rgba(5,11,24,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;font-weight:600;color:#cdeff7}
+.trip .body{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.trip .where{font-size:14px;color:var(--cy);font-weight:600}
+.trip .desc{font-size:15px;color:var(--muted)}
+.trip .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.trip .foot small{display:block;font-size:13px;color:var(--dim)}
+.trip .foot b{font-family:var(--d);font-size:22px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;font-size:14px}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.empty{padding:40px;text-align:center;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.step{position:relative;padding:28px 24px;border-radius:var(--r);background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line)}
+.step .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(34,211,238,.12);color:var(--cy);font-family:var(--d);font-weight:800;font-size:18px;margin-bottom:18px}
+.step p{color:var(--muted);font-size:15px;margin-top:8px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* packages */
+.pk{position:relative;display:flex;flex-direction:column;padding:28px;border-radius:24px;background:var(--panel);border:1px solid var(--line)}
+.pk.best{background:linear-gradient(180deg,#0f2747,var(--panel));border-color:rgba(34,211,238,.55);box-shadow:0 30px 80px -40px rgba(34,211,238,.5)}
+.pk .badge{position:absolute;top:-13px;left:28px;padding:5px 12px;border-radius:99px;background:var(--cy);color:#04131f;font-size:13px;font-weight:700}
+.pk .days{font-size:14px;color:var(--cy);font-weight:600}
+.pk h3{font-size:24px;margin-top:6px}
+.pk .blurb{color:var(--muted);font-size:15px;margin-top:8px}
+.pk .price{margin:20px 0;font-family:var(--d);font-size:15px;color:var(--muted)}
+.pk .price b{display:block;font-size:34px;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.pk ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+.pk li{display:flex;gap:10px;font-size:15px;color:#cfdaea}
+.pk li .ico{color:var(--cy);width:18px;height:18px;margin-top:3px}
+.pk .btn{margin-top:auto}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr);gap:20px}}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .ico{transition:transform .3s;color:var(--cy)}
+details[open] summary .ico{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 20px;max-width:62ch}
+
+/* closing */
+.close{position:relative;overflow:hidden;border-radius:28px;padding:clamp(32px,6vw,64px);background:radial-gradient(600px 300px at 85% 0%,rgba(34,211,238,.22),transparent 70%),linear-gradient(135deg,#0c2142,#081226);border:1px solid rgba(103,232,249,.22);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:24px;align-items:center}
+.close p{color:#c4d1e4;margin-top:12px;max-width:52ch}
+@media(max-width:760px){.close{grid-template-columns:minmax(0,1fr)}}
+
+/* forms */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+label{display:block;font-size:14px;font-weight:600;color:#cbd7e8;margin-bottom:7px}
+.in{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#071024;color:var(--ink);font-size:16px;transition:border-color .2s,box-shadow .2s}
+.in:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+textarea.in{min-height:96px;resize:vertical}
+select.in{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239fb0c8' stroke-width='1.8'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fld{margin-bottom:16px}
+.err{display:none;color:var(--bad);font-size:13px;margin-top:6px}
+.fld.bad .in{border-color:var(--bad)}
+.fld.bad .err{display:block}
+@media(max-width:560px){.f2{grid-template-columns:minmax(0,1fr);gap:0}}
+.stepper{display:flex;gap:8px;margin-bottom:24px}
+.stepper div{flex:1;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--dim);font-weight:600}
+.stepper div::before{content:"";height:4px;border-radius:9px;background:var(--line)}
+.stepper div.on{color:var(--ink)}
+.stepper div.on::before{background:var(--cy)}
+.fs{display:none}.fs.on{display:block;animation:rise .35s}
+.nav-row{display:flex;gap:12px;justify-content:space-between;margin-top:8px}
+.nav-row .btn-p{flex:1;max-width:260px;margin-left:auto}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#071024;height:50px;overflow:hidden}
+.qty button{width:50px;height:100%;border:0;background:transparent;font-size:22px;color:var(--cy)}
+.qty input{flex:1;text-align:center;border:0;background:transparent;font-weight:700;font-size:17px;height:100%;width:40px}
+.qty input:focus{outline:none}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:#071024;cursor:pointer;transition:border-color .2s,background .2s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--dim);flex:none;display:grid;place-items:center}
+.opt.on{border-color:var(--cy);background:rgba(34,211,238,.07)}
+.opt.on .dot{border-color:var(--cy)}
+.opt.on .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--cy)}
+.opt .t{flex:1}
+.opt .t b{display:block;font-size:15px}
+.opt .t span{font-size:13px;color:var(--muted)}
+.opt .p{font-family:var(--d);font-weight:700;font-size:15px;text-align:right}
+.book{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}}
+.sum{position:sticky;top:88px;padding:0;overflow:hidden}
+.sum .scene{aspect-ratio:16/8}
+.sum .in2{padding:22px}
+.sum h3{font-size:22px}
+.line{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--muted);padding:9px 0;border-bottom:1px solid var(--line)}
+.line b{color:var(--ink);font-weight:600;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.total b{font-family:var(--d);font-size:30px;color:var(--cy)}
+.note{font-size:13px;color:var(--dim);margin-top:12px}
+[hidden]{display:none!important}
+.done{text-align:center;padding:clamp(28px,5vw,48px)}
+.done .ok{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:rgba(52,211,153,.14);color:var(--ok)}
+.done .ok .ico{width:34px;height:34px}
+.done .ref{display:inline-block;margin:14px 0;padding:8px 16px;border-radius:12px;background:#071024;border:1px solid var(--line);font-family:var(--d);font-weight:800;letter-spacing:.06em;color:var(--cy)}
+.next{display:grid;gap:12px;text-align:left;max-width:460px;margin:22px auto}
+.next div{display:flex;gap:12px;font-size:15px;color:#cfdaea}
+.next span{width:28px;height:28px;flex:none;border-radius:9px;background:rgba(34,211,238,.12);color:var(--cy);display:grid;place-items:center;font-weight:700;font-size:14px}
+
+/* gallery */
+.gal{columns:3 280px;column-gap:18px}
+.gal button{display:block;width:100%;margin:0 0 18px;padding:0;border:0;border-radius:18px;overflow:hidden;position:relative;break-inside:avoid;background:#0b2340}
+.gal button .scene{aspect-ratio:auto}
+.gal button .scene svg{position:relative}
+.gal .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(3,8,18,.85));text-align:left;font-weight:600;font-size:15px}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(3,7,16,.9);display:none;place-items:center;padding:20px}
+.lb.open{display:grid}
+.lb figure{margin:0;width:min(1000px,100%)}
+.lb .scene{border-radius:18px;aspect-ratio:16/10}
+.lb figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-weight:600}
+
+/* about */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.vals div{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.vals .ico{color:var(--cy);margin-bottom:10px}
+.vals b{display:block}
+.vals span{font-size:14px;color:var(--muted)}
+@media(max-width:480px){.vals{grid-template-columns:minmax(0,1fr)}}
+.contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+.ci{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ci:last-child{border:0}
+.ci .ico{color:var(--cy);margin-top:3px}
+.ci b{display:block}
+.ci span{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:#040915;margin-top:clamp(40px,6vw,80px)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px;padding-block:48px calc(28px + env(safe-area-inset-bottom))}
+footer h4{font-size:15px;margin-bottom:12px}
+footer a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:15px}
+footer a:hover{color:var(--ink)}
+footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--dim)}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+
+/* owner */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(3,7,16,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal .card{width:min(400px,100%);text-align:center;animation:rise .3s}
+.modal.wide .card{width:min(520px,100%);text-align:left}
+.pin{letter-spacing:.6em;text-align:center;font-family:var(--d);font-size:26px;font-weight:800}
+.oh{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;padding-block:36px 24px}
+.oh h1{font-size:clamp(28px,3.6vw,40px)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ok)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.kpi small{color:var(--muted);font-size:13px;font-weight:600}
+.kpi b{display:block;font-family:var(--d);font-size:clamp(22px,2.6vw,30px);margin-top:4px;letter-spacing:-.02em}
+.kpi.hi b{color:var(--cy)}
+.tabs{display:flex;gap:6px;margin:28px 0 16px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;font-size:14px}
+.tabs button.on{color:var(--ink);background:var(--panel2);border-color:rgba(103,232,249,.35)}
+.tabs em{font-style:normal;margin-left:6px;padding:1px 7px;border-radius:99px;background:rgba(34,211,238,.16);color:var(--cy);font-size:12px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tools .in{min-height:44px;width:auto;flex:1 1 200px}
+.tools select.in{flex:0 1 180px}
+.tbl{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:12px 14px;background:var(--bg2);border-bottom:1px solid var(--line)}
+td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td b{display:block}
+td small{color:var(--muted);font-size:13px}
+.st{min-height:36px;padding:0 30px 0 10px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:700;background-color:#071024;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' fill='none' stroke='%239fb0c8' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.st.New{color:var(--warn)}.st.Confirmed{color:var(--cy)}.st.Paid{color:var(--ok)}.st.Cancelled{color:var(--bad)}.st.Replied{color:var(--ok)}
+.mini{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;font-weight:600}
+.mini:hover{color:var(--cy);border-color:rgba(103,232,249,.45)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.msg{padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:12px}
+.msg .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.msg p{color:#cfdaea;font-size:15px;margin:8px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tr{display:flex;align-items:center;gap:14px;padding:14px;border-bottom:1px solid var(--line)}
+.tr:last-child{border-bottom:0}
+.tr .scene{width:64px;height:48px;aspect-ratio:auto;border-radius:10px;flex:none}
+.tr .nm{flex:1}
+.tr .pr{width:130px;min-height:42px;flex:none}
+.tr.off{opacity:.5}
+.sw{position:relative;width:46px;height:28px;border-radius:99px;border:1px solid var(--line);background:#071024;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--dim);transition:transform .2s,background .2s}
+.sw.on{background:rgba(34,211,238,.2);border-color:rgba(34,211,238,.5)}
+.sw.on::after{transform:translateX(18px);background:var(--cy)}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);color:#f8e3b0;font-size:14px;margin-top:18px}
+.banner .ico{color:var(--warn);margin-top:1px}
+@media(max-width:620px){.tr{flex-wrap:wrap}.tr .nm{flex:1 1 60%}.tr .pr{flex:1}}
+@media(max-width:700px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--dim);font-size:12px;font-weight:600;padding-top:2px}.stack td:empty{display:none}}
+
+.toasts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:grid;gap:8px;width:min(420px,calc(100% - 32px))}
+.toast{display:flex;gap:10px;align-items:center;padding:13px 16px;border-radius:14px;background:#0f2040;border:1px solid rgba(103,232,249,.3);box-shadow:0 20px 50px -20px #000;font-size:14px;font-weight:600;animation:rise .3s}
+.toast .ico{color:var(--ok)}
+.sample{font-size:13px;color:var(--dim);margin-top:14px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+ <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4zM9 4v13.5M15 6.5V20"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></symbol>
+ <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12m0-1.5v-6a1.5 1.5 0 0 1 3 0V12m0-4.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 14a1.6 1.6 0 0 1 2.6-1.9L8 14"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+ <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 9v12"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#home" aria-label="Aetheria Voyages home"><span class="mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2 2.2 3 4.8 3 8s-1 5.8-3 8"/></svg></span><span><b>AETHERIA</b><small>Voyages</small></span></a>
+  <nav class="nav" id="nav">
+   <a href="#home">Home</a><a href="#trips">Trips</a><a href="#packages">Packages</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-p" href="#book">Plan my trip</a>
+  <button class="own" id="ownBtn" type="button" aria-label="Owner View" title="Owner View"><svg class="ico"><use href="#i-lock"/></svg></button>
+  <button class="menu" id="menuBtn" type="button" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+ </div>
+</header>
+<div class="sheet" id="sheet">
+ <nav id="snav" aria-label="Menu">
+  <button class="x" type="button" id="sheetX" aria-label="Close menu"><svg class="ico"><use href="#i-x"/></svg></button>
+  <a href="#home">Home</a><a href="#trips">Trips</a><a href="#packages">Packages</a><a href="#book">Book a trip</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#owner">Owner View</a>
+ </nav>
+</div>
+
+<main>
+<!-- HOME -->
+<section class="page" id="p-home">
+ <div class="hero">
+  <div class="stars"></div>
+  <div class="wrap">
+   <div class="hero-copy">
+    <div class="pill"><i></i><span id="pillTxt">Planning trips from Manila to 6 dream places</span></div>
+    <h1>Pick a place on the globe.<span>We plan the whole trip.</span></h1>
+    <p class="lead">Flights, hotels, private tours and visa help in one booking, with one planner you can message any time. Spin the globe, tap a place, and get your day-by-day plan within 24 hours.</p>
+    <div class="cta">
+     <a class="btn btn-p" href="#book">Plan my trip<svg class="ico"><use href="#i-arrow"/></svg></a>
+     <a class="btn btn-g" href="#trips">See all trips</a>
+    </div>
+    <div class="chips-lab">Tap a place to fly there</div>
+    <div class="chips" id="chips"></div>
+   </div>
+   <div class="globe" id="globe">
+    <canvas id="gcv" aria-label="Interactive globe. Drag to turn it, tap a glowing pin to see a trip." role="img"></canvas>
+    <div class="hint"><svg class="ico"><use href="#i-hand"/></svg>Drag to turn the globe</div>
+    <div class="gcard hide" id="gcard"></div>
+   </div>
+  </div>
+ </div>
+ <div class="strip">
+  <div class="wrap">
+   <div class="it"><svg class="ico"><use href="#i-map"/></svg><div><b>Your plan in 24 hours</b><span>A day-by-day itinerary made for your group</span></div></div>
+   <div class="it"><svg class="ico"><use href="#i-doc"/></svg><div><b>Visa and papers help</b><span>We check your list before you pay in full</span></div></div>
+   <div class="it"><svg class="ico"><use href="#i-card"/></svg><div><b>Pay in 3 parts</b><span>20% to reserve, the rest before you fly</span></div></div>
+   <div class="it"><svg class="ico"><use href="#i-chat"/></svg><div><b>One planner, start to finish</b><span>Message the same person from booking to homecoming</span></div></div>
+  </div>
+ </div>
+ <div class="band"><div class="wrap">
+  <div class="sec-head"><div><span class="kick">Trips people book most</span><h2>Six places, planned down to the ferry time</h2></div><div class="arrows"><button type="button" data-rail="-1" aria-label="Previous trips"><svg class="ico"><use href="#i-left"/></svg></button><button type="button" data-rail="1" aria-label="Next trips"><svg class="ico"><use href="#i-right"/></svg></button></div></div>
+  <div class="rail" id="rail"></div>
+ </div></div>
+ <div class="band" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head"><div><span class="kick">How booking works</span><h2>From idea to boarding pass in 3 steps</h2></div><p class="muted">No back and forth over ten chat threads. You tell us once, we handle the rest and keep you updated.</p></div>
+  <div class="steps">
+   <div class="step"><div class="n">1</div><h3>Choose a trip and package</h3><p>Pick a place, a package and your dates. You see the full price per person right away.</p></div>
+   <div class="step"><div class="n">2</div><h3>Get your day-by-day plan</h3><p>Your planner sends flights, hotels and tours within 24 hours. Change anything for free before you reserve.</p></div>
+   <div class="step"><div class="n">3</div><h3>Reserve with 20%</h3><p>Pay the rest in two parts before departure. We send your tickets, vouchers and a packing list.</p></div>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div class="sec-head"><div><span class="kick">Packages</span><h2>Same place, three ways to travel</h2></div><p class="muted">Every package includes airport transfers, hotels, daily breakfast and your own planner. Prices below are for a 6-night trip to El Nido.</p></div>
+  <div class="grid3" id="pkHome"></div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap faq">
+  <div><span class="kick">Questions</span><h2>Before you book</h2><p class="muted" style="margin-top:14px">Still unsure? Send us a message and a planner answers within the day.</p><a class="btn btn-g" style="margin-top:22px" href="#contact">Ask a planner</a></div>
+  <div id="faq"></div>
+ </div></div>
+ <div class="wrap"><div class="close">
+  <div><h2>Your next trip can start with one tap.</h2><p>Tell us where and when. You get a full plan and price before you pay anything.</p></div>
+  <a class="btn btn-p" href="#book">Plan my trip<svg class="ico"><use href="#i-arrow"/></svg></a>
+ </div></div>
+</section>
+
+<!-- TRIPS -->
+<section class="page" id="p-trips">
+ <div class="wrap ph"><span class="kick">All trips</span><h1>Where do you want to wake up next?</h1><p class="lead">Prices are per person for the Explorer package, with flights from Manila. Tap Book this trip to see your total.</p></div>
+ <div class="wrap band" style="padding-top:28px">
+  <div class="filters" id="filters" style="margin-bottom:24px"></div>
+  <div class="grid3" id="tripGrid"></div>
+ </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="page" id="p-packages">
+ <div class="wrap ph"><span class="kick">Packages</span><h1>Choose how you want to travel</h1><p class="lead">Pick any trip, then choose a package. Your planner can mix and match, like Explorer hotels with one private day tour.</p></div>
+ <div class="wrap band" style="padding-top:40px">
+  <div class="grid3" id="pkGrid"></div>
+  <div class="tbl" style="margin-top:40px"><div class="scroll"><table id="cmp"></table></div></div>
+ </div>
+</section>
+
+<!-- BOOK -->
+<section class="page" id="p-book">
+ <div class="wrap ph"><span class="kick">Book a trip</span><h1>Reserve your trip in 3 steps</h1><p class="lead">No payment today. Your planner confirms flights and sends your day-by-day plan before you pay the 20% deposit.</p></div>
+ <div class="wrap band" style="padding-top:32px">
+  <div class="book" id="bookWrap">
+   <form class="card" id="bookForm" novalidate>
+    <div class="stepper" id="stepper"><div class="on">1. Trip</div><div>2. Dates and guests</div><div>3. Your details</div></div>
+    <div class="fs on" data-s="1">
+     <div class="fld"><label for="bTrip">Where to?</label><select class="in" id="bTrip"></select></div>
+     <label>Package</label>
+     <div class="opts" id="bPk"></div>
+     <div class="nav-row" style="margin-top:22px"><span></span><button class="btn btn-p" type="button" data-go="2">Next: dates<svg class="ico"><use href="#i-arrow"/></svg></button></div>
+    </div>
+    <div class="fs" data-s="2">
+     <div class="f2">
+      <div class="fld" id="fDate"><label for="bDate">Departure date</label><input class="in" type="date" id="bDate"><div class="err">Pick a date at least 14 days from today.</div></div>
+      <div class="fld"><label for="bGuests">Travelers</label><div class="qty"><button type="button" data-q="-1" aria-label="Fewer travelers">&minus;</button><input id="bGuests" type="number" inputmode="numeric" min="1" max="20" value="2" aria-label="Number of travelers"><button type="button" data-q="1" aria-label="More travelers">+</button></div></div>
+     </div>
+     <div class="fld"><label for="bRoom">Rooms</label><select class="in" id="bRoom"><option>Twin or double sharing</option><option>One room per traveler</option><option>Family room</option></select></div>
+     <div class="fld"><label for="bNotes">Anything we should know? (optional)</label><textarea class="in" id="bNotes" placeholder="Birthday or anniversary, food needs, seniors or kids in the group, flexible dates..."></textarea></div>
+     <div class="nav-row"><button class="btn btn-g" type="button" data-go="1">Back</button><button class="btn btn-p" type="button" data-go="3">Next: your details<svg class="ico"><use href="#i-arrow"/></svg></button></div>
+    </div>
+    <div class="fs" data-s="3">
+     <div class="fld" id="fName"><label for="bName">Full name</label><input class="in" id="bName" autocomplete="name" placeholder="As shown on your passport"><div class="err">Please enter your full name.</div></div>
+     <div class="f2">
+      <div class="fld" id="fEmail"><label for="bEmail">Email</label><input class="in" id="bEmail" type="email" autocomplete="email" placeholder="you@email.com"><div class="err">Please enter a valid email so we can send your plan.</div></div>
+      <div class="fld" id="fPhone"><label for="bPhone">Mobile number</label><input class="in" id="bPhone" type="tel" autocomplete="tel" placeholder="0917 555 0123"><div class="err">Please enter a mobile number we can text.</div></div>
+     </div>
+     <div class="fld"><label for="bFrom">How did you hear about us? (optional)</label><select class="in" id="bFrom"><option value="">Choose one</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>Friend or family</option><option>Google</option></select></div>
+     <div class="nav-row"><button class="btn btn-g" type="button" data-go="2">Back</button><button class="btn btn-p" type="submit" id="bSubmit">Send my booking request<svg class="ico"><use href="#i-arrow"/></svg></button></div>
+     <p class="note">No payment today. By sending this, you agree that a planner may contact you about this trip.</p>
+    </div>
+   </form>
+   <aside class="card sum" id="sum"></aside>
+  </div>
+  <div class="card done" id="bookDone" hidden></div>
+ </div>
+</section>
+
+<!-- GALLERY -->
+<section class="page" id="p-gallery">
+ <div class="wrap ph"><span class="kick">Gallery</span><h1>A look at where you could be</h1><p class="lead">Tap any place to see it bigger and book it.</p></div>
+ <div class="wrap band" style="padding-top:32px"><div class="gal" id="gal"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="p-about">
+ <div class="wrap band">
+  <div class="split">
+   <div>
+    <span class="kick">About us</span>
+    <h1 style="font-size:clamp(34px,4.6vw,54px)">A small team that plans every trip like it is our own</h1>
+    <p class="lead" style="margin-top:18px">Aetheria Voyages is a Manila travel studio. We do not sell seats in a big tour bus. We build each trip around your group, your budget and the pace you like, then stay on call until you are home.</p>
+    <div class="vals">
+     <div><svg class="ico"><use href="#i-users"/></svg><b>One planner per trip</b><span>You never repeat your story to a new agent.</span></div>
+     <div><svg class="ico"><use href="#i-clock"/></svg><b>Replies within the day</b><span>Message us before, during and after your trip.</span></div>
+     <div><svg class="ico"><use href="#i-shield"/></svg><b>Clear prices</b><span>Your total is shown before you reserve. No surprise fees.</span></div>
+     <div><svg class="ico"><use href="#i-doc"/></svg><b>Papers checked</b><span>We review your visa list and travel papers with you.</span></div>
+    </div>
+   </div>
+   <div class="scene" style="border-radius:24px;aspect-ratio:4/5" id="aboutArt"></div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="p-contact">
+ <div class="wrap ph"><span class="kick">Contact</span><h1>Talk to a planner</h1><p class="lead">Ask about a trip, a group tour or dates that are not listed. We reply within the day.</p></div>
+ <div class="wrap band" style="padding-top:32px">
+  <div class="contact">
+   <div class="card">
+    <div class="ci"><svg class="ico"><use href="#i-pin"/></svg><div><b>Studio</b><span>Unit 12, Sample Tower, Makati City</span></div></div>
+    <div class="ci"><svg class="ico"><use href="#i-phone"/></svg><div><b>Call or text</b><span>0917 555 0123</span></div></div>
+    <div class="ci"><svg class="ico"><use href="#i-mail"/></svg><div><b>Email</b><span>hello@aetheria-demo.ph</span></div></div>
+    <div class="ci"><svg class="ico"><use href="#i-clock"/></svg><div><b>Hours</b><span>Monday to Saturday, 9 AM to 7 PM</span></div></div>
+    <p class="sample">Sample contact details for this demo.</p>
+   </div>
+   <form class="card" id="cForm" novalidate>
+    <div class="f2">
+     <div class="fld" id="fcName"><label for="cName">Your name</label><input class="in" id="cName" autocomplete="name"><div class="err">Please enter your name.</div></div>
+     <div class="fld" id="fcEmail"><label for="cEmail">Email</label><input class="in" id="cEmail" type="email" autocomplete="email"><div class="err">Please enter a valid email.</div></div>
+    </div>
+    <div class="fld"><label for="cTopic">What is it about?</label><select class="in" id="cTopic"><option>A trip on the site</option><option>Group or company trip</option><option>Honeymoon</option><option>A place not listed</option><option>Visa question</option></select></div>
+    <div class="fld" id="fcMsg"><label for="cMsg">Message</label><textarea class="in" id="cMsg" placeholder="Where, when, how many travelers, and your budget per person if you have one."></textarea><div class="err">Please write a short message.</div></div>
+    <button class="btn btn-p" type="submit">Send message<svg class="ico"><use href="#i-arrow"/></svg></button>
+   </form>
+   <div class="card done" id="cDone" hidden></div>
+  </div>
+ </div>
+</section>
+
+<!-- OWNER -->
+<section class="page" id="p-owner">
+ <div class="wrap">
+  <div class="oh"><div><span class="live" id="srcLbl"><i></i>Demo data</span><h1 style="margin-top:6px">Bookings and inquiries</h1></div><div class="acts"><button class="btn btn-g btn-s" type="button" id="refresh">Refresh</button><button class="btn btn-g btn-s" type="button" id="lockBtn"><svg class="ico"><use href="#i-lock"/></svg>Lock</button></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="tabs" id="otabs"><button class="on" data-t="bk">Bookings</button><button data-t="iq">Inquiries</button><button data-t="tp">Trips and prices</button><button data-t="st">Setup</button></div>
+  <div id="ot-bk"><div class="tools"><input class="in" id="q" placeholder="Search name, email or reference" aria-label="Search bookings"><select class="in" id="qs" aria-label="Filter by status"><option value="">All statuses</option><option>New</option><option>Confirmed</option><option>Paid</option><option>Cancelled</option></select><button class="btn btn-g btn-s" type="button" id="copyCsv"><svg class="ico"><use href="#i-copy"/></svg>Copy as CSV</button></div><div class="tbl"><table class="stack" id="bkT"></table></div></div>
+  <div id="ot-iq" hidden></div>
+  <div id="ot-tp" hidden><div class="tools"><button class="btn btn-p btn-s" type="button" id="addTrip"><svg class="ico"><use href="#i-plus"/></svg>Add a trip</button></div><div class="tbl" id="tpList"></div><div class="banner" id="tpNote"><svg class="ico"><use href="#i-info"/></svg><span></span></div></div>
+  <div id="ot-st" hidden><div class="card" id="setup"></div></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><a class="brand" href="#home"><span class="mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2 2.2 3 4.8 3 8s-1 5.8-3 8"/></svg></span><span><b>AETHERIA</b><small>Voyages</small></span></a><p class="muted" style="margin-top:14px;max-width:38ch;font-size:15px">Trips planned end to end, from the first idea to the ride home.</p></div>
+  <div><h4>Explore</h4><a href="#trips">Trips</a><a href="#packages">Packages</a><a href="#gallery">Gallery</a><a href="#book">Book a trip</a></div>
+  <div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a><a href="#owner">Owner View</a></div>
+  <div class="fine"><span>Sample demo: Aetheria Voyages is a fictional agency. Trips, prices and contact details are examples.</span><span>&copy; <span id="yr"></span> Aetheria Voyages</span></div>
+ </div>
+</footer>
+
+<div class="modal" id="pinM" role="dialog" aria-modal="true" aria-labelledby="pinT">
+ <form class="card" id="pinF">
+  <div class="done" style="padding:0"><div class="ok" style="background:rgba(139,156,249,.14);color:var(--ind)"><svg class="ico"><use href="#i-lock"/></svg></div></div>
+  <h3 id="pinT">Owner View</h3>
+  <p class="muted" style="font-size:15px;margin:6px 0 18px" id="pinHelp">Enter your 4-digit PIN to see bookings.</p>
+  <input class="in pin" id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN">
+  <div class="err" id="pinErr" style="margin-top:10px">That PIN did not work. Try again.</div>
+  <div class="nav-row" style="margin-top:18px"><button class="btn btn-g" type="button" id="pinX">Cancel</button><button class="btn btn-p" type="submit" style="max-width:none">Unlock</button></div>
+ </form>
+</div>
+<div class="modal wide" id="tripM" role="dialog" aria-modal="true" aria-labelledby="tripT">
+ <form class="card" id="tripF" novalidate>
+  <h3 id="tripT">Trip</h3>
+  <div class="fld" style="margin-top:16px" id="ftName"><label for="tName">Trip name</label><input class="in" id="tName" placeholder="Siargao surf and island days"><div class="err">Please enter a trip name.</div></div>
+  <div class="f2">
+   <div class="fld"><label for="tPlace">Place</label><input class="in" id="tPlace" placeholder="Siargao, Philippines"></div>
+   <div class="fld"><label for="tRegion">Region</label><select class="in" id="tRegion"><option>Philippines</option><option>Asia</option><option>Europe</option><option>Islands</option></select></div>
+  </div>
+  <div class="f2">
+   <div class="fld" id="ftPrice"><label for="tPrice">Price per person (PHP)</label><input class="in" id="tPrice" type="number" inputmode="numeric" min="1000"><div class="err">Enter a price.</div></div>
+   <div class="fld"><label for="tDays">Days</label><input class="in" id="tDays" type="number" inputmode="numeric" min="1" value="5"></div>
+  </div>
+  <div class="f2">
+   <div class="fld"><label for="tLat">Latitude (for the globe pin)</label><input class="in" id="tLat" type="number" step="0.01" placeholder="9.85"></div>
+   <div class="fld"><label for="tLon">Longitude</label><input class="in" id="tLon" type="number" step="0.01" placeholder="126.05"></div>
+  </div>
+  <div class="fld"><label for="tTag">Short highlight</label><input class="in" id="tTag" placeholder="Cloud 9 sunrise and island hopping"></div>
+  <div class="fld"><label for="tPhoto">Photo link (optional)</label><input class="in" id="tPhoto" type="url" placeholder="https://your-photo-link.jpg"></div>
+  <div class="nav-row"><button class="btn btn-g" type="button" id="tripX">Cancel</button><button class="btn btn-p" type="submit" style="max-width:none">Save trip</button></div>
+ </form>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo view"><figure><div class="scene" id="lbArt"></div><figcaption><span id="lbCap"></span><span class="acts"><a class="btn btn-p btn-s" id="lbBook" href="#book">Book this trip</a><button class="btn btn-g btn-s" type="button" id="lbX">Close</button></span></figcaption></figure></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+{
+/* ============ SETTINGS (edit these when you set up the real site) ============ */
+const CONFIG = {
+  sheetUrl: '',          // paste your Google Apps Script web app link here (ends with /exec). Leave empty for demo mode.
+  demoPin: '1234',       // Owner View PIN in demo mode only. With a Sheet connected, the PIN lives in the Apps Script.
+  currency: 'PHP',
+  homeCity: { name: 'Manila', lat: 14.6, lon: 121.0 }
+};
+/* ============================================================================ */
+
+const MASK = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////BQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD///////9/AAAAAADOPwABHgAAAAAAAAAAAAAAAABg+v8//////wcAgP8HAAAAAAD+AwAAAAAAAAAAAAAAgOP///f/////BwAA/wEAAAAAAIAHAAAAAAAAAAAAAAD+5P//4f////8HAAAIAAAA4AEA+P8AAAAAAAAAAAAAAPhf//8AwP///wcAAAAAAAAfAOD//wEA/gcAAAAAAACAPzD3/gEA////AwAAAAAAwAME/v//Dwc4AAAAAAAAAID/vz//BwD///8BAAAAAADgAO7/////D/gHAAD//////////////////////////////////////////wDw/7//9//9/v8B/v//AAAA8P8BDL7//////////////v////////////////////8PAPjfBPEAAAAAAAAAAAD4/////////////////////weA4QMAHgAAAAAAAAAAAOf/////////////////////gwcfAAAAAAAAAAAAAAAgQOD///////9/8wP4BwA/AMB//////////////////38A/P//////f7DvA/AHAAAA8J///////////////////wD8//////8/AH8C4AMAAAD4n/////////////////4HAPp//v///x8AfwYAAQAAAPg///////////////8/fAAAoA/A////PwD/DwAAAAA48I//////////////HwAfAADADYD/////gf4fAAAAAHjAj/////////////8HgA8AAHAAAP7///+f/z8AAAAAfMDH/////////////wPADwAABgAA/v///7///wAAAAD+wP//////////////L4ADAAAAAAD0////f///AQAAAO75//////////////8/gAEIBAAAAOD///////8BAAAA8v///////////////z+AAIAAAAAA4P//////nwMAAADQ////////////////b0AAAAAAAACA///////HBwAAAPD///////////////8vAAAAAAAAAID//////xcHAAAAwP///////////////ycAAAAAAAAAAP//////HwAAAACA//+//8P/////////MwIAAAAAAACA//////8HAAAAAID//R/58f/////////xAQAAAAAAAID/////PwAAAAAA/tfzD+Dj//////////gAAAAAAAAAgP////8/AAAAAAD+Q8//54f///////8fGAAAAAAAAACA/////w8AAAAAAP5F/P//x////////w8YAAAAAAAAAAD/////BwAAAAAA/kDI///H//////9fDhgAAAAAAAAAAP7///8DAAAAAAB+8Ib//8///////38OHgAAAAAAAAAA/v///wcAAAAAAJj/AIT+////////P8wPAAAAAAAAAAD8////AwAAAAAA+P8AgP7///////8/7gcAAAAAAAAAAPj///8AAAAAAAD+/4MA/v///////z94AAAAAAAAAAAA4P//fwAAAAAAAP7/z2//////////fzAAAAAAAAAAAADg//8/AAAAAAAA/v////////////9/AAAAAAAAAAAAAMD/j2AAAAAAAAj///////f//////38AAAAAAAAAAAAAwP8HYAAAAAAAwP//////5///////PwAAAAAAAAAAAAAA/QdAAAAAAADg//////2f//////8fAAAAAAAAAAAAAAD7B0ABAAAAAOD//////f+B/////18AAAAAAAAAAAAAAPIHYAQAAAAA8P/////7/wP/////ZwAAAAAAAAAAAAAA4AfyEwAAAADw//////P/B/7///8BAAAAAAAAAAIAAADghwMHAAAAAPD/////9/8D/D/8TwAAAAAAAAAAAgAAAODPA3gAAAAA8P/////n/wHwH/xnQAAAAAAAAAAAAAAAgP8DAgAAAADw/////8//APAH+A9gAAAAAAAAAAAAAAAA/A8AAAAAAPD/////zz8A8AP4H2AAAAAAAAAAAAAAAADAHwAAAAAA8P/////fDwDwAeA/YAAAAAAAAAAAAAAAAAAfAAAAAADw//////8DAOABwD/gAQAAAAAAAAAAAAAAABxwAAAAAPD/////fwAA4AFgP+ADAAAAAAAAAAAAAAAAGPwfAAAA4P//////HwDAAUAekAMAAAAAAAAAAAAAAADw/x8AAADA//////8PAMADQAyIAwAAAAAAAAAAAAAAAGD/PwAAAID//////w8AAAPEAIADAAAAAAAAAAAAAAAAAP7/AQAAAP//////BwAAAoABTAMAAAAAAAAAAAAAAAAA/v8HAAAA/vD///8HAAAAsAMeAAAAAAAAAAAAAAAAAAD+/w8AAAAAwP///wMAAADwAw8AAAAAAAAAAAAAAAAAAP//HwAAAACA////AQAAAOCDDwgAAAAAAAAAAAAAAACA//8fAAAAAMD//38AAAAA4OP/DQAAAAAAAAAAAAAAgMD//38AAAAAwP//PwAAAADA5+/0AQAAAAAAAAAAAAAAwP///wMAAADA//8/AAAAAMDPd+MPBQAAAAAAAAAAAADA////HwAAAID//x8AAAAAAJ/33n8QAAAAAAAAAAAAAMD///9/AAAAAP//HwAAAAAADuAA/hwAAAAAAAAAAAAAwP///38AAAAA/v8PAAAAAAD8AID8RwAAAAAAAAAAAACA////fwAAAAD+/w8AAAAAAPADJvyBAQAAAAAAAAAAAAD///9/AAAAAP7/DwAAAAAAAHwDMAcHAAAAAAAAAAAAAP///z8AAAAA/v8fAAAAAAAAoAAgDAAAAAAAAAAAAAAA/v//PwAAAAD+/x8AAAAAAAAA8CMAAAAgAAAAAAAAAAD+//8fAAAAAP7/HwwAAAAAAADwMQAAAAAAAAAAAAAAAPz//x8AAAAA//8fDgAAAAAAAP5xAEAAAQAABQAAAAAA+P//HwAAAAD//58PAAAAAACA//cAwIABAAAAAAAAAADg//8PAAAAAP//hw8AAAAAAID//wAAwAAAAAAAAAAAAMD//w8AAAAA/v+DBwAAAAAAwP//AQABAAAAAAAAAAAAwP//DwAAAAD+/4EHAAAAAAD8//8DIAAAAAAAAAAAAADA//8HAAAAAPz/gQcAAAAAAP7//wdgAAAAAAAAAAAAAMD//wMAAAAA/P+DAwAAAAAA/v//DwAAAAAAAAAAAAAAwP9/AAAAAAD8/4EDAAAAAAD///8fAAAAAAAAAAAAAADg/z8AAAAAAPz/AAAAAAAAAP///x8AAAAAAAAAAAAAAOD/PwAAAAAA+P8AAAAAAAAA/v//HwAAAAAAAAAAAAAA4P8fAAAAAAD4fwAAAAAAAAD+//8fAAAAAAAAAAAAAADg/w8AAAAAAPA/AAAAAAAAAPz//x8AAAAAAAAAAAAAAOD/DwAAAAAA4B8AAAAAAAAA/P//HwAAAAAAAAAAAAAA4P8HAAAAAADgDwAAAAAAAAD8gf8PAAAAAAAAAAAAAADg/wMAAAAAAOACAAAAAAAAABwA/w8ACAAAAAAAAAAAAPD/AAAAAAAAAAAAAAAAAAAAAAD+BwAYAAAAAAAAAAAA+P8AAAAAAAAAAAAAAAAAAAAAAPgHAHAAAAAAAAAAAADwfwAAAAAAAAAAAAAAAAAAAAAA4AEAcAAAAAAAAAAAAPgPAAAAAAAAAAAAAAAAAAAAAAAAAgAwAAAAAAAAAAAA+AcAAAAAAAAAAAAAAAAAAAAAAIADABwAAAAAAAAAAAD4BwAAAAAAAAAAAAAAAAAAAAAAgAEADgQAAAAAAAAAAPgDAAAAAAAAAAAAAAAAAAAAAAAAAIAHAAAAAAAAAAAA/AEAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAAAAAAD8AQAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAPwBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAB8YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AEAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAgA8AAAAAAAAAAAD8AwDw/////38AAAAAAAAAAAAAAAAABwAAAAAAAAAA4P//A////////y8AAAAAAAAAAAAAAPQPAAAAAAAACID////z/////////wMAAAAAAAAAAAAA/B8AAACA//////////n//////////wAAAAAAAACADwH8HwAAAMD/////////////////////AQAAAADgf4D///8fAAAA8v///////////////////38AAAAA/f///////w8AAAD+////////////////////DwAAAOD///////9/AAAA/P////////////////////8PAACA/////////w8B4MH///////////////////////8AAHj+////////4yH4w///////////////////////BwAAAP7/////////Px74//////////////////////8HAAAA/P////////8f/////////////////////////z8AwP///////////////////////////////////////x8ADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==', MW = 256, MH = 128;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '₱' + Math.round(Number(n) || 0).toLocaleString('en-PH');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('aeth_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('aeth_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const niceDate = s => { if (!s) return ''; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' }); };
+const stamp = () => { const d = new Date(); return ymd(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const ico = n => '<svg class="ico"><use href="#i-' + n + '"/></svg>';
+
+/* ---------- data ---------- */
+const BASE_TRIPS = [
+  { id: 'elnido', name: 'El Nido lagoons and island hopping', place: 'El Nido, Palawan', region: 'Philippines', days: 6, price: 28900, tag: 'Private boat to the Big and Small Lagoons', lat: 11.2, lon: 119.4, scene: 'karst', show: true },
+  { id: 'kyoto', name: 'Kyoto temples and Mount Fuji', place: 'Kyoto and Fuji, Japan', region: 'Asia', days: 7, price: 78500, tag: 'Ryokan night with an onsen and kaiseki dinner', lat: 35.01, lon: 135.77, scene: 'fuji', show: true },
+  { id: 'bali', name: 'Ubud rice fields and Uluwatu cliffs', place: 'Bali, Indonesia', region: 'Asia', days: 6, price: 46900, tag: 'Pool villa in Ubud and a sunset cliff temple', lat: -8.51, lon: 115.26, scene: 'temple', show: true },
+  { id: 'santorini', name: 'Santorini caldera sunsets', place: 'Santorini, Greece', region: 'Europe', days: 8, price: 138000, tag: 'Cave suite with a caldera view', lat: 36.4, lon: 25.43, scene: 'caldera', show: true },
+  { id: 'zermatt', name: 'Swiss Alps and the Matterhorn', place: 'Zermatt, Switzerland', region: 'Europe', days: 8, price: 152000, tag: 'Scenic train ride and a glacier lookout', lat: 46.02, lon: 7.75, scene: 'alps', show: true },
+  { id: 'maldives', name: 'Maldives overwater villa escape', place: 'Baa Atoll, Maldives', region: 'Islands', days: 5, price: 119000, tag: 'Seaplane transfer and a reef snorkel day', lat: 5.15, lon: 73.0, scene: 'atoll', show: true }
+];
+const PKGS = [
+  { id: 'explorer', name: 'Explorer', mult: 1, blurb: 'Smart, comfy and easy on the budget.', incl: ['3 to 4-star hotels in central areas', 'Shared day tours with small groups', 'Airport transfers and daily breakfast', 'Your own planner on chat'] },
+  { id: 'signature', name: 'Signature', mult: 1.35, best: true, blurb: 'Our most booked mix of comfort and private time.', incl: ['4 to 5-star hotels with better views', 'One private tour with your own guide', 'Private airport transfers', 'Travel insurance included'] },
+  { id: 'private', name: 'Private', mult: 1.85, blurb: 'Every day built only for your group.', incl: ['5-star resorts and suites', 'Private guide and car every day', 'Premium seats where available', 'Special setup for birthdays or honeymoons'] }
+];
+const FAQ = [
+  ['Do I pay anything when I send a booking request?', 'No. You only pay the 20% deposit after your planner sends your full plan and you say yes to it.'],
+  ['Are flights included in the price?', 'Yes, prices include round-trip economy flights from Manila. Fares change daily, so your planner confirms the final price before you pay.'],
+  ['Can you help with my visa?', 'Yes. We give you the list of papers, check them with you and book your appointment where the embassy allows it. The embassy decides on approval.'],
+  ['What if I need to change my dates?', 'Before you reserve, changes are free. After that, we follow the airline and hotel rules and tell you any fee before we change anything.'],
+  ['Can I book for a group or company?', 'Yes. Send us a message with your group size and dates, and we will prepare a group price.']
+];
+const STATUSES = ['New', 'Confirmed', 'Paid', 'Cancelled'];
+const seedBookings = () => {
+  const t = new Date();
+  return [
+    { ref: 'AET-4821', at: ymd(addDays(t, -2)) + ' 10:14', name: 'Bea Santos', email: 'bea.santos@example.com', phone: '0917 555 0144', trip: 'El Nido lagoons and island hopping', pkg: 'Signature', date: ymd(addDays(t, 45)), guests: 2, room: 'Twin or double sharing', total: 78030, notes: 'Anniversary trip', status: 'Confirmed' },
+    { ref: 'AET-4835', at: ymd(addDays(t, -1)) + ' 19:40', name: 'Marco Dela Cruz', email: 'marco.dc@example.com', phone: '0918 555 0101', trip: 'Kyoto temples and Mount Fuji', pkg: 'Explorer', date: ymd(addDays(t, 70)), guests: 4, room: 'Family room', total: 314000, notes: 'Two kids, ages 8 and 11', status: 'New' },
+    { ref: 'AET-4790', at: ymd(addDays(t, -6)) + ' 08:05', name: 'Joy Ramirez', email: 'joyr@example.com', phone: '0927 555 0177', trip: 'Maldives overwater villa escape', pkg: 'Private', date: ymd(addDays(t, 32)), guests: 2, room: 'Twin or double sharing', total: 440300, notes: 'Honeymoon', status: 'Paid' }
+  ];
+};
+const seedInq = () => {
+  const t = new Date();
+  return [{ ref: 'MSG-312', at: ymd(addDays(t, -1)) + ' 15:22', name: 'Carlo Mendoza', email: 'carlo.m@example.com', topic: 'Group or company trip', msg: 'Hi! We are 18 people from the office looking at Bali or El Nido in March. Budget around 40k each. Can you send options?', status: 'New' }];
+};
+
+let trips = store.get('trips', null) || BASE_TRIPS.map(t => ({ ...t }));
+let bookings = store.get('bookings', null) || seedBookings();
+let inquiries = store.get('inq', null) || seedInq();
+const saveAll = () => { store.set('trips', trips); store.set('bookings', bookings); store.set('inq', inquiries); };
+const shown = () => trips.filter(t => t.show !== false);
+const tripBy = id => trips.find(t => t.id === id);
+
+/* ---------- illustrated scenes (used when a trip has no photo) ---------- */
+const SC = {
+  karst: (u) => `<defs><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37a"/><stop offset=".55" stop-color="#ff8f8f"/><stop offset="1" stop-color="#6a7fd6"/></linearGradient><linearGradient id="w${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fd6c6"/><stop offset="1" stop-color="#0b5c7a"/></linearGradient></defs><rect width="400" height="250" fill="url(#s${u})"/><circle cx="292" cy="104" r="26" fill="#fff1c9" opacity=".9"/><path d="M-10 170 C10 90 40 70 62 92 C78 60 96 66 104 110 L112 170Z" fill="#2c4a6b"/><path d="M90 170 C104 120 124 104 140 122 C150 96 172 92 182 130 L190 170Z" fill="#20395a"/><path d="M300 170 C312 80 340 60 360 86 C372 66 396 70 410 120 L410 170Z" fill="#2c4a6b"/><path d="M236 170 C246 128 262 120 274 136 C282 122 296 126 300 170Z" fill="#183252"/><rect y="168" width="400" height="82" fill="url(#w${u})"/><path d="M0 182 H400 M30 196 H190 M220 206 H380 M60 222 H300" stroke="#bff6f0" stroke-opacity=".35" stroke-width="2"/><path d="M168 196 h44 l-6 9 h-32z" fill="#fff6e8"/><path d="M190 196 v-22 l14 22" fill="#fff" opacity=".9"/><path d="M150 201 h80" stroke="#0b5c7a" stroke-width="2"/>`,
+  fuji: (u) => `<defs><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b6ff"/><stop offset=".6" stop-color="#ffc2c7"/><stop offset="1" stop-color="#ffe2c4"/></linearGradient></defs><rect width="400" height="250" fill="url(#s${u})"/><circle cx="96" cy="70" r="22" fill="#ff7a6b" opacity=".85"/><path d="M60 200 L200 64 L340 200Z" fill="#6c7fb8"/><path d="M200 64 L170 94 L186 90 L196 102 L208 90 L222 98 L230 94Z" fill="#fff"/><path d="M-10 210 C80 186 160 196 230 206 C300 214 360 196 410 200 V250 H-10Z" fill="#3d3a63"/><g fill="#2a2546"><rect x="300" y="120" width="8" height="92"/><path d="M276 132h56l-10-10h-36zM280 152h48l-9-9h-30zM284 172h40l-8-8h-24zM288 192h32l-7-7h-18z"/></g><g fill="#ff9fb3" opacity=".9"><circle cx="40" cy="190" r="16"/><circle cx="62" cy="178" r="13"/><circle cx="24" cy="176" r="11"/><circle cx="370" cy="196" r="14"/><circle cx="388" cy="182" r="11"/></g>`,
+  temple: (u) => `<defs><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9e6d"/><stop offset=".6" stop-color="#ffcf8a"/><stop offset="1" stop-color="#b4e39a"/></linearGradient></defs><rect width="400" height="250" fill="url(#s${u})"/><circle cx="200" cy="120" r="34" fill="#fff4cf"/><path d="M150 210 V120 l8-10 v-14 l8-8 v-12 l8-8 V60 l6 18 h4 V230 H150Z M250 210 V120 l-8-10 v-14 l-8-8 v-12 l-8-8 V60 l-6 18 h-4 V230 H250Z" fill="#5a3b33"/><g fill="none" stroke="#5d9a4f" stroke-width="7" stroke-linecap="round"><path d="M-10 200 C60 186 110 190 150 200"/><path d="M250 200 C300 188 350 186 410 196"/><path d="M-10 222 C80 208 130 214 160 222"/><path d="M240 222 C300 210 360 210 410 218"/></g><rect y="232" width="400" height="18" fill="#3f7a3a"/><path d="M40 200 C38 150 50 120 64 104 M64 104 c-14 -6 -30 -2 -38 8 M64 104 c12 -10 28 -10 36 -2 M64 104 c-4 -14 4 -26 12 -30" stroke="#2f5a2a" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  caldera: (u) => `<defs><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec8ff"/><stop offset="1" stop-color="#ffe7c2"/></linearGradient><linearGradient id="w${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6fd6"/><stop offset="1" stop-color="#0b3a8a"/></linearGradient></defs><rect width="400" height="250" fill="url(#s${u})"/><circle cx="330" cy="70" r="24" fill="#fff6d6"/><rect y="140" width="400" height="110" fill="url(#w${u})"/><path d="M230 140 C260 132 300 134 330 142" stroke="#5f6f8a" stroke-width="8" fill="none"/><path d="M-10 250 V150 C40 128 90 122 140 130 C170 136 190 160 200 250Z" fill="#c78d6a"/><g fill="#fff"><rect x="20" y="128" width="30" height="24" rx="2"/><rect x="56" y="118" width="26" height="30" rx="2"/><rect x="88" y="124" width="34" height="26" rx="2"/><rect x="34" y="156" width="40" height="24" rx="2"/><rect x="80" y="152" width="30" height="26" rx="2"/><rect x="116" y="150" width="28" height="30" rx="2"/><rect x="60" y="186" width="44" height="26" rx="2"/></g><g fill="#2e63d6"><path d="M56 118 a13 13 0 0 1 26 0z"/><path d="M116 150 a14 14 0 0 1 28 0z"/><path d="M34 156 a10 10 0 0 1 20 0z"/></g><path d="M140 196 h28 l-4 6 h-20z" fill="#fff"/>`,
+  alps: (u) => `<defs><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3d7a"/><stop offset=".7" stop-color="#7fb3e8"/><stop offset="1" stop-color="#dff0ff"/></linearGradient></defs><rect width="400" height="250" fill="url(#s${u})"/><path d="M40 210 L170 120 L230 160 L300 110 L400 180 V250 H40Z" fill="#9fb8d8"/><path d="M120 230 L232 40 L250 64 L330 230Z" fill="#40597f"/><path d="M232 40 L210 78 L224 74 L232 88 L244 72 L258 80 L250 64Z" fill="#fff"/><path d="M232 40 L250 64 L330 230 L280 230Z" fill="#2c4166"/><path d="M-10 250 V214 C80 196 180 200 260 210 C330 218 380 208 410 212 V250Z" fill="#eaf4ff"/><g fill="#173a3a"><path d="M30 232 l12-34 12 34z"/><path d="M52 236 l10-28 10 28z"/><path d="M330 236 l12-36 12 36z"/><path d="M356 238 l10-26 10 26z"/></g>`,
+  atoll: (u) => `<defs><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe3ff"/><stop offset="1" stop-color="#e8fbff"/></linearGradient><linearGradient id="w${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee6d6"/><stop offset="1" stop-color="#0a8fb8"/></linearGradient></defs><rect width="400" height="250" fill="url(#s${u})"/><rect y="132" width="400" height="118" fill="url(#w${u})"/><ellipse cx="300" cy="140" rx="70" ry="8" fill="#f4e3b5"/><path d="M300 140 C298 110 306 92 318 80 M318 80 c-12 -4 -26 0 -32 8 M318 80 c10 -8 24 -8 32 0 M318 80 c-2 -12 4 -22 12 -26" stroke="#1d6b4f" stroke-width="5" fill="none" stroke-linecap="round"/><g><path d="M40 190 h300" stroke="#8a5a3b" stroke-width="4"/><g fill="#a86f4a"><rect x="60" y="164" width="44" height="18"/><rect x="140" y="164" width="44" height="18"/><rect x="220" y="164" width="44" height="18"/></g><g fill="#6b4a3a"><path d="M54 166 l28-16 28 16z"/><path d="M134 166 l28-16 28 16z"/><path d="M214 166 l28-16 28 16z"/></g><g stroke="#6b4a3a" stroke-width="3"><path d="M66 182 v22M98 182 v22M146 182 v22M178 182 v22M226 182 v22M258 182 v22"/></g></g><path d="M0 214 H400 M20 230 H380" stroke="#c9fbff" stroke-opacity=".5" stroke-width="2"/>`
+};
+let su = 0;
+const sceneHtml = (t, ratio) => {
+  const u = ++su, k = SC[t.scene] ? t.scene : 'karst';
+  const svg = `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SC[k](u)}</svg>`;
+  const img = t.photo ? `<img src="${esc(t.photo)}" alt="${esc(t.name)}" loading="lazy" onerror="this.remove()">` : '';
+  return svg + img;
+};
+
+/* ---------- toasts ---------- */
+const toast = (m) => { const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = ico('check') + '<span></span>'; d.lastChild.textContent = m; $('toasts').appendChild(d); setTimeout(() => d.remove(), 3600); };
+
+/* ---------- Google Sheet link ---------- */
+const sheet = {
+  on: () => /^https:\/\/script\.google\.com\//.test(CONFIG.sheetUrl),
+  post(data) { if (!sheet.on()) return Promise.resolve(); return fetch(CONFIG.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) }).catch(() => {}); },
+  get(params) { const u = CONFIG.sheetUrl + '?' + new URLSearchParams(params).toString(); return fetch(u).then(r => r.json()); }
+};
+
+/* ---------- router ---------- */
+const PAGES = ['home', 'trips', 'packages', 'book', 'gallery', 'about', 'contact', 'owner'];
+let owner = { on: false, pin: '' };
+const route = () => {
+  let p = (location.hash || '#home').slice(1);
+  if (!PAGES.includes(p)) p = 'home';
+  if (p === 'owner' && !owner.on) { openPin(); p = cur || 'home'; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); }
+  document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
+  document.querySelectorAll('#nav a,#snav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + p));
+  $('sheet').classList.remove('open');
+  if (p !== cur) window.scrollTo(0, 0);
+  cur = p;
+  globe.active(p === 'home');
+  if (p === 'book') renderBook();
+  if (p === 'owner') renderOwner();
+};
+let cur = '';
+
+/* ---------- home ---------- */
+const tripCard = t => `<article class="trip"><div class="scene">${sceneHtml(t)}<span class="tag">${esc(t.days)} days</span></div><div class="body"><span class="where">${esc(t.place)}</span><h3>${esc(t.name)}</h3><p class="desc">${esc(t.tag)}</p><div class="foot"><div><small>From, per person</small><b>${money(t.price)}</b></div><a class="btn btn-p btn-s" href="#book" data-trip="${esc(t.id)}">Book this trip</a></div></div></article>`;
+const pkCard = (p, base) => `<div class="pk${p.best ? ' best' : ''}">${p.best ? '<span class="badge">Most booked</span>' : ''}<span class="days">${esc(p.name === 'Private' ? 'Fully private' : p.name === 'Signature' ? 'Comfort plus private time' : 'Best value')}</span><h3>${esc(p.name)}</h3><p class="blurb">${esc(p.blurb)}</p><div class="price">From<b>${money(base * p.mult)}</b>per person</div><ul>${p.incl.map(i => `<li>${ico('check')}<span>${esc(i)}</span></li>`).join('')}</ul><a class="btn ${p.best ? 'btn-p' : 'btn-g'}" href="#book" data-pk="${p.id}">Choose ${esc(p.name)}</a></div>`;
+const renderHome = () => {
+  const list = shown();
+  $('pillTxt').textContent = 'Planning trips from ' + CONFIG.homeCity.name + ' to ' + list.length + ' dream places';
+  $('chips').innerHTML = list.map(t => `<button class="chip" type="button" data-fly="${esc(t.id)}"><i></i>${esc(t.place.split(',')[0])}</button>`).join('');
+  $('rail').innerHTML = list.map(tripCard).join('');
+  const en = tripBy('elnido') || list[0];
+  $('pkHome').innerHTML = PKGS.map(p => pkCard(p, en ? en.price : 30000)).join('');
+  $('faq').innerHTML = FAQ.map(f => `<details><summary>${esc(f[0])}${ico('plus')}</summary><p>${esc(f[1])}</p></details>`).join('');
+};
+document.querySelectorAll('[data-rail]').forEach(b => b.addEventListener('click', () => { const r = $('rail'); r.scrollBy({ left: Number(b.dataset.rail) * r.clientWidth * 0.9, behavior: 'smooth' }); }));
+
+/* ---------- trips page ---------- */
+let filt = 'All';
+const renderTrips = () => {
+  const regions = ['All', ...new Set(shown().map(t => t.region))];
+  $('filters').innerHTML = regions.map(r => `<button type="button" class="${r === filt ? 'on' : ''}" data-f="${esc(r)}">${esc(r)}</button>`).join('');
+  const list = shown().filter(t => filt === 'All' || t.region === filt);
+  $('tripGrid').innerHTML = list.length ? list.map(tripCard).join('') : '<div class="empty">No trips in this region yet.</div>';
+};
+$('filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filt = b.dataset.f; renderTrips(); } });
+
+/* ---------- packages page ---------- */
+const renderPk = () => {
+  const en = tripBy('elnido') || shown()[0];
+  $('pkGrid').innerHTML = PKGS.map(p => pkCard(p, en ? en.price : 30000)).join('');
+  const rows = [['Hotels', '3 to 4-star', '4 to 5-star', '5-star resorts'], ['Tours', 'Shared, small groups', '1 private day', 'Private every day'], ['Airport transfers', 'Shared van', 'Private car', 'Private car'], ['Travel insurance', 'Add-on', 'Included', 'Included'], ['Price vs Explorer', 'Base price', '1.35 times', '1.85 times']];
+  $('cmp').innerHTML = '<thead><tr><th>What you get</th>' + PKGS.map(p => `<th>${esc(p.name)}</th>`).join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<td><b>${esc(c)}</b></td>`).join('') + '</tr>').join('') + '</tbody>';
+};
+
+/* ---------- booking ---------- */
+let bk = { trip: 'elnido', pk: 'signature', step: 1 };
+const minDate = () => ymd(addDays(new Date(), 14));
+const guests = () => Math.max(1, Math.min(20, parseInt($('bGuests').value, 10) || 1));
+const calc = () => { const t = tripBy(bk.trip) || shown()[0]; const p = PKGS.find(x => x.id === bk.pk) || PKGS[0]; const per = Math.round(t.price * p.mult / 10) * 10; return { t, p, per, g: guests(), total: per * guests() }; };
+const renderBook = () => {
+  $('bookWrap').hidden = false; $('bookDone').hidden = true;
+  if (!tripBy(bk.trip) || tripBy(bk.trip).show === false) bk.trip = (shown()[0] || {}).id;
+  $('bTrip').innerHTML = shown().map(t => `<option value="${esc(t.id)}">${esc(t.name)} (${esc(t.days)} days)</option>`).join('');
+  $('bTrip').value = bk.trip;
+  const d = $('bDate'); d.min = minDate(); if (!d.value || d.value < d.min) d.value = ymd(addDays(new Date(), 45));
+  renderOpts(); renderSum(); showStep(bk.step);
+};
+const renderOpts = () => {
+  const t = tripBy(bk.trip);
+  $('bPk').innerHTML = PKGS.map(p => `<label class="opt${p.id === bk.pk ? ' on' : ''}"><input type="radio" name="pk" value="${p.id}"${p.id === bk.pk ? ' checked' : ''}><span class="dot"></span><span class="t"><b>${esc(p.name)}</b><span>${esc(p.blurb)}</span></span><span class="p">${money(Math.round(t.price * p.mult / 10) * 10)}<br><span class="muted" style="font-size:12px;font-weight:500">per person</span></span></label>`).join('');
+};
+const renderSum = () => {
+  const c = calc();
+  $('sum').innerHTML = `<div class="scene">${sceneHtml(c.t)}</div><div class="in2"><span class="kick" style="margin:0">${esc(c.t.place)}</span><h3>${esc(c.t.name)}</h3><div style="margin-top:14px"><div class="line"><span>Package</span><b>${esc(c.p.name)}</b></div><div class="line"><span>Length</span><b>${esc(c.t.days)} days</b></div><div class="line"><span>Departure</span><b>${esc(niceDate($('bDate').value)) || 'Choose a date'}</b></div><div class="line"><span>Price per person</span><b>${money(c.per)}</b></div><div class="line"><span>Travelers</span><b>${c.g}</b></div></div><div class="total"><span>Estimated total</span><b>${money(c.total)}</b></div><div class="line" style="border:0"><span>Deposit to reserve (20%)</span><b>${money(c.total * 0.2)}</b></div><p class="note">Includes round-trip economy flights from Manila. Your planner confirms the final fare before you pay.</p></div>`;
+};
+const showStep = n => {
+  bk.step = n;
+  document.querySelectorAll('.fs').forEach(f => f.classList.toggle('on', Number(f.dataset.s) === n));
+  [...$('stepper').children].forEach((s, i) => s.classList.toggle('on', i < n));
+};
+const mark = (id, bad) => { $(id).classList.toggle('bad', bad); return !bad; };
+const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const valid = n => {
+  if (n === 2) return mark('fDate', !$('bDate').value || $('bDate').value < minDate());
+  if (n === 3) { const a = mark('fName', $('bName').value.trim().length < 3), b = mark('fEmail', !okEmail($('bEmail').value.trim())), c = mark('fPhone', $('bPhone').value.replace(/\D/g, '').length < 10); return a && b && c; }
+  return true;
+};
+$('bookForm').addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { const to = Number(g.dataset.go); if (to < bk.step || valid(bk.step)) { showStep(to); $('bookForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+  const q = e.target.closest('[data-q]'); if (q) { $('bGuests').value = Math.max(1, Math.min(20, guests() + Number(q.dataset.q))); renderSum(); }
+});
+$('bookForm').addEventListener('change', e => {
+  if (e.target.name === 'pk') { bk.pk = e.target.value; renderOpts(); }
+  if (e.target.id === 'bTrip') { bk.trip = e.target.value; renderOpts(); }
+  if (e.target.id === 'bDate') valid(2);
+  renderSum();
+});
+$('bGuests').addEventListener('input', renderSum);
+['bName', 'bEmail', 'bPhone'].forEach(id => $(id).addEventListener('input', () => $(id).closest('.fld').classList.remove('bad')));
+const newRef = (p) => p + '-' + (Date.now() % 100000).toString().padStart(5, '0').slice(-4) + Math.floor(Math.random() * 10);
+$('bookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!valid(2)) { showStep(2); return; }
+  if (!valid(3)) return;
+  const c = calc();
+  const b = { ref: newRef('AET'), at: stamp(), name: $('bName').value.trim(), email: $('bEmail').value.trim(), phone: $('bPhone').value.trim(), trip: c.t.name, pkg: c.p.name, date: $('bDate').value, guests: c.g, room: $('bRoom').value, total: c.total, notes: $('bNotes').value.trim(), source: $('bFrom').value, status: 'New' };
+  bookings.unshift(b); saveAll();
+  sheet.post({ type: 'booking', ...b });
+  const first = b.name.split(' ')[0];
+  $('bookWrap').hidden = true; $('bookDone').hidden = false;
+  $('bookDone').innerHTML = `<div class="ok">${ico('check')}</div><h2>Thank you, ${esc(first)}. Your request is in.</h2><p class="lead" style="margin:12px auto 0">Your planner will email ${esc(b.email)} with your day-by-day plan and confirmed price within 24 hours.</p><span class="ref">${esc(b.ref)}</span><div class="next"><div><span>1</span>We check flights and hotels for ${esc(niceDate(b.date))}.</div><div><span>2</span>You get the full plan to review. Changes are free.</div><div><span>3</span>Reserve with ${money(b.total * 0.2)} only when you are happy.</div></div><div class="cta" style="justify-content:center"><a class="btn btn-p" href="#trips">Browse more trips</a><a class="btn btn-g" href="#home">Back to home</a></div>`;
+  $('bookForm').reset(); $('bGuests').value = 2; bk.step = 1;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ---------- gallery ---------- */
+const renderGal = () => {
+  const ratios = ['4/5', '16/11', '1/1', '4/3', '3/4', '16/10'];
+  $('gal').innerHTML = shown().map((t, i) => `<button type="button" data-lb="${esc(t.id)}" aria-label="View ${esc(t.place)}"><div class="scene" style="aspect-ratio:${ratios[i % ratios.length]}">${sceneHtml(t)}</div><span class="cap">${esc(t.place)}</span></button>`).join('');
+};
+$('gal').addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (!b) return; const t = tripBy(b.dataset.lb); $('lbArt').innerHTML = sceneHtml(t); $('lbCap').textContent = t.name; $('lbBook').dataset.trip = t.id; $('lb').classList.add('open'); $('lbX').focus(); });
+$('lbX').addEventListener('click', () => $('lb').classList.remove('open'));
+$('lb').addEventListener('click', e => { if (e.target === $('lb') || e.target.closest('#lbBook')) $('lb').classList.remove('open'); });
+
+/* ---------- contact ---------- */
+$('cForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = mark('fcName', $('cName').value.trim().length < 2), b = mark('fcEmail', !okEmail($('cEmail').value.trim())), c = mark('fcMsg', $('cMsg').value.trim().length < 5);
+  if (!(a && b && c)) return;
+  const m = { ref: newRef('MSG'), at: stamp(), name: $('cName').value.trim(), email: $('cEmail').value.trim(), topic: $('cTopic').value, msg: $('cMsg').value.trim(), status: 'New' };
+  inquiries.unshift(m); saveAll();
+  sheet.post({ type: 'inquiry', ...m });
+  $('cForm').reset(); $('cForm').hidden = true; $('cDone').hidden = false;
+  $('cDone').innerHTML = `<div class="ok">${ico('check')}</div><h3>Message sent</h3><p class="muted" style="margin-top:8px">Thanks, ${esc(m.name.split(' ')[0])}. A planner will reply to ${esc(m.email)} within the day.</p><button class="btn btn-g" type="button" id="cAgain" style="margin-top:20px">Send another message</button>`;
+  $('cAgain').addEventListener('click', () => { $('cDone').hidden = true; $('cForm').hidden = false; });
+});
+
+/* clicks that pre-fill booking */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-trip],[data-pk]');
+  if (!a) return;
+  if (a.dataset.trip) bk.trip = a.dataset.trip;
+  if (a.dataset.pk) bk.pk = a.dataset.pk;
+  bk.step = 1;
+  if (cur === 'book') renderBook();
+});
+
+/* ---------- owner view ---------- */
+const openPin = () => {
+  $('pinHelp').textContent = sheet.on() ? 'Enter your PIN to load bookings from your Google Sheet.' : 'Enter your 4-digit PIN to see bookings. Demo PIN: ' + CONFIG.demoPin;
+  $('pinErr').style.display = 'none'; $('pinIn').value = ''; $('pinM').classList.add('open'); setTimeout(() => $('pinIn').focus(), 60);
+};
+$('pinX').addEventListener('click', () => $('pinM').classList.remove('open'));
+$('ownBtn').addEventListener('click', () => { if (owner.on) location.hash = '#owner'; else openPin(); });
+const loadSheet = () => sheet.get({ action: 'list', pin: owner.pin }).then(d => {
+  if (!d || !d.ok) throw new Error('pin');
+  bookings = d.bookings || []; inquiries = d.inquiries || []; if (d.trips && d.trips.length) trips = d.trips;
+  return true;
+});
+$('pinF').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('pinIn').value.trim();
+  const ok = () => { owner = { on: true, pin: v }; $('pinM').classList.remove('open'); $('ownBtn').classList.add('on'); $('ownBtn').innerHTML = ico('unlock'); location.hash = '#owner'; route(); toast('Owner View unlocked'); };
+  const fail = () => { $('pinErr').style.display = 'block'; $('pinIn').value = ''; $('pinIn').focus(); };
+  if (sheet.on()) { owner.pin = v; loadSheet().then(ok).catch(fail); }
+  else if (v === CONFIG.demoPin) ok(); else fail();
+});
+$('lockBtn').addEventListener('click', () => { owner = { on: false, pin: '' }; $('ownBtn').classList.remove('on'); $('ownBtn').innerHTML = ico('lock'); location.hash = '#home'; toast('Owner View locked'); });
+$('refresh').addEventListener('click', () => { if (sheet.on()) loadSheet().then(() => { renderOwner(); toast('Loaded the latest from your Sheet'); }).catch(() => toast('Could not reach your Sheet. Check the link in Setup.')); else { bookings = store.get('bookings', bookings); inquiries = store.get('inq', inquiries); renderOwner(); toast('Up to date'); } });
+let otab = 'bk';
+$('otabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; otab = b.dataset.t; renderOwner(); });
+const renderOwner = () => {
+  $('srcLbl').innerHTML = '<i></i>' + (sheet.on() ? 'Live from your Google Sheet' : 'Demo data on this device');
+  const live = bookings.filter(b => b.status !== 'Cancelled');
+  const val = live.reduce((s, b) => s + Number(b.total || 0), 0);
+  const pax = live.reduce((s, b) => s + Number(b.guests || 0), 0);
+  const nNew = bookings.filter(b => b.status === 'New').length, nIq = inquiries.filter(m => m.status !== 'Replied').length;
+  $('kpis').innerHTML = [['Booked value', money(val), 1], ['Bookings', live.length + (nNew ? ' (' + nNew + ' new)' : '')], ['Travelers', pax], ['Messages to answer', nIq]].map(k => `<div class="kpi${k[2] ? ' hi' : ''}"><small>${k[0]}</small><b>${esc(k[1])}</b></div>`).join('');
+  [...$('otabs').children].forEach(b => { b.classList.toggle('on', b.dataset.t === otab); const n = b.dataset.t === 'bk' ? nNew : b.dataset.t === 'iq' ? nIq : 0; b.innerHTML = b.textContent.replace(/\d+$/, '').trim() + (n ? `<em>${n}</em>` : ''); });
+  ['bk', 'iq', 'tp', 'st'].forEach(t => { $('ot-' + t).hidden = t !== otab; });
+  if (otab === 'bk') renderBk(); if (otab === 'iq') renderIq(); if (otab === 'tp') renderTp(); if (otab === 'st') renderSetup();
+};
+const renderBk = () => {
+  const q = $('q').value.trim().toLowerCase(), s = $('qs').value;
+  const list = bookings.filter(b => (!s || b.status === s) && (!q || [b.name, b.email, b.ref, b.trip].join(' ').toLowerCase().includes(q)));
+  $('bkT').innerHTML = '<thead><tr><th>Traveler</th><th>Trip</th><th>Departure</th><th>Total</th><th>Status</th><th>Reply</th></tr></thead><tbody>' + (list.length ? list.map(b => `<tr><td><b>${esc(b.name)}</b><small>${esc(b.ref)} · ${esc(b.email)}<br>${esc(b.phone)}</small></td><td><b>${esc(b.trip)}</b><small>${esc(b.pkg)} · ${esc(b.room || '')}${b.notes ? '<br>Note: ' + esc(b.notes) : ''}</small></td><td>${esc(niceDate(b.date))}<br><small>${esc(b.guests)} traveler${b.guests > 1 ? 's' : ''}</small></td><td><b>${money(b.total)}</b><small>Deposit ${money(b.total * 0.2)}</small></td><td><select class="st ${esc(b.status)}" data-ref="${esc(b.ref)}" aria-label="Status for ${esc(b.name)}">${STATUSES.map(x => `<option${x === b.status ? ' selected' : ''}>${x}</option>`).join('')}</select></td><td><button class="mini" type="button" data-copy="${esc(b.ref)}">Copy reply</button></td></tr>`).join('') : '<tr><td colspan="6" class="muted" style="text-align:center;padding:28px">No bookings match.</td></tr>') + '</tbody>';
+};
+$('q').addEventListener('input', renderBk); $('qs').addEventListener('change', renderBk);
+$('bkT').addEventListener('change', e => {
+  const s = e.target.closest('[data-ref]'); if (!s) return;
+  const b = bookings.find(x => x.ref === s.dataset.ref); b.status = s.value; saveAll();
+  sheet.post({ type: 'status', kind: 'booking', pin: owner.pin, ref: b.ref, status: b.status });
+  renderOwner(); toast(b.ref + ' is now ' + b.status);
+});
+const copyText = (txt, msg) => { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(msg)).catch(() => toast('Copy was blocked here. Select the text and copy it by hand.')); };
+$('bkT').addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]'); if (!c) return;
+  const b = bookings.find(x => x.ref === c.dataset.copy);
+  const txt = `Hi ${b.name.split(' ')[0]}! Thank you for booking ${b.trip} (${b.pkg}) for ${b.guests} traveler${b.guests > 1 ? 's' : ''} on ${niceDate(b.date)}. Your reference is ${b.ref}. Your estimated total is ${money(b.total)}, and you can reserve with ${money(b.total * 0.2)}. I am preparing your day-by-day plan and will send it within 24 hours.`;
+  copyText(txt, 'Reply copied. Paste it in email or chat.');
+});
+$('copyCsv').addEventListener('click', () => {
+  const cols = ['ref', 'at', 'name', 'email', 'phone', 'trip', 'pkg', 'date', 'guests', 'room', 'total', 'notes', 'status'];
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  copyText([cols.join(','), ...bookings.map(b => cols.map(k => q(b[k])).join(','))].join('\n'), 'Copied. Paste it into Google Sheets or Excel.');
+});
+const renderIq = () => {
+  $('ot-iq').innerHTML = inquiries.length ? inquiries.map(m => `<div class="msg"><div class="h"><div><b>${esc(m.name)}</b> <span class="muted" style="font-size:14px">· ${esc(m.email)}</span><br><small class="muted">${esc(m.topic)} · ${esc(m.at)}</small></div><button class="mini" type="button" data-rep="${esc(m.ref)}">${m.status === 'Replied' ? 'Replied' : 'Mark as replied'}</button></div><p></p></div>`).join('') : '<div class="empty">No messages yet.</div>';
+  [...$('ot-iq').querySelectorAll('.msg p')].forEach((p, i) => { p.textContent = inquiries[i].msg; });
+};
+$('ot-iq').addEventListener('click', e => { const b = e.target.closest('[data-rep]'); if (!b) return; const m = inquiries.find(x => x.ref === b.dataset.rep); m.status = m.status === 'Replied' ? 'New' : 'Replied'; saveAll(); sheet.post({ type: 'status', kind: 'inquiry', pin: owner.pin, ref: m.ref, status: m.status }); renderOwner(); });
+const renderTp = () => {
+  $('tpList').innerHTML = trips.map(t => `<div class="tr${t.show === false ? ' off' : ''}"><div class="scene">${sceneHtml(t)}</div><div class="nm"><b>${esc(t.name)}</b><br><small class="muted">${esc(t.place)} · ${esc(t.days)} days</small></div><input class="in pr" type="number" inputmode="numeric" value="${Number(t.price)}" data-price="${esc(t.id)}" aria-label="Price per person for ${esc(t.name)}"><button class="sw${t.show === false ? '' : ' on'}" type="button" data-show="${esc(t.id)}" aria-label="Show ${esc(t.name)} on the website" aria-pressed="${t.show !== false}"></button><button class="mini" type="button" data-edit="${esc(t.id)}">Edit</button></div>`).join('');
+  $('tpNote').lastChild.textContent = sheet.on() ? 'Changes save to the Trips tab of your Google Sheet, so every visitor sees them.' : 'Demo mode: changes here are saved on this device only. Connect your Google Sheet in Setup so every visitor sees your prices.';
+};
+const pushTrip = t => { saveAll(); sheet.post({ type: 'trip', pin: owner.pin, trip: t }); refreshPublic(); };
+$('tpList').addEventListener('change', e => { const i = e.target.closest('[data-price]'); if (!i) return; const t = tripBy(i.dataset.price); const v = Math.round(Number(i.value)); if (v >= 1000) { t.price = v; pushTrip(t); toast('New price saved for ' + t.place.split(',')[0]); } else { i.value = t.price; } });
+$('tpList').addEventListener('click', e => {
+  const s = e.target.closest('[data-show]'); if (s) { const t = tripBy(s.dataset.show); t.show = t.show === false; pushTrip(t); renderTp(); toast(t.show ? 'Trip is now on the website' : 'Trip is hidden from the website'); return; }
+  const ed = e.target.closest('[data-edit]'); if (ed) openTrip(tripBy(ed.dataset.edit));
+});
+let editing = null;
+const openTrip = t => {
+  editing = t || null;
+  $('tripT').textContent = t ? 'Edit trip' : 'Add a trip';
+  $('tName').value = t ? t.name : ''; $('tPlace').value = t ? t.place : ''; $('tRegion').value = t ? t.region : 'Philippines';
+  $('tPrice').value = t ? t.price : ''; $('tDays').value = t ? t.days : 5; $('tLat').value = t ? t.lat : ''; $('tLon').value = t ? t.lon : '';
+  $('tTag').value = t ? t.tag : ''; $('tPhoto').value = t && t.photo ? t.photo : '';
+  ['ftName', 'ftPrice'].forEach(id => $(id).classList.remove('bad'));
+  $('tripM').classList.add('open'); setTimeout(() => $('tName').focus(), 60);
+};
+$('addTrip').addEventListener('click', () => openTrip(null));
+$('tripX').addEventListener('click', () => $('tripM').classList.remove('open'));
+$('tripF').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = mark('ftName', $('tName').value.trim().length < 3), b = mark('ftPrice', !(Number($('tPrice').value) >= 1000));
+  if (!(a && b)) return;
+  const lat = parseFloat($('tLat').value), lon = parseFloat($('tLon').value);
+  const photo = $('tPhoto').value.trim();
+  const d = { name: $('tName').value.trim(), place: $('tPlace').value.trim() || $('tName').value.trim(), region: $('tRegion').value, price: Math.round(Number($('tPrice').value)), days: Math.max(1, parseInt($('tDays').value, 10) || 5), tag: $('tTag').value.trim(), photo: /^https:\/\//.test(photo) ? photo : '' };
+  if (!isNaN(lat) && Math.abs(lat) <= 90) d.lat = lat; if (!isNaN(lon) && Math.abs(lon) <= 180) d.lon = lon;
+  let t;
+  if (editing) { t = Object.assign(editing, d); }
+  else { t = { id: 't' + Date.now().toString(36), scene: ['karst', 'atoll', 'temple', 'alps', 'caldera', 'fuji'][trips.length % 6], show: true, lat: 0, lon: 0, ...d }; trips.push(t); }
+  $('tripM').classList.remove('open'); pushTrip(t); renderOwner(); toast('Trip saved');
+});
+const renderSetup = () => {
+  $('setup').innerHTML = `<h3>Send bookings to Google Sheets, with an email alert</h3><p class="muted" style="margin-top:8px;font-size:15px">${sheet.on() ? 'Connected. New bookings and messages go to your Sheet, and you get an email for each one.' : 'Right now this site is in demo mode: bookings stay on the device that made them. Connect a Google Sheet once and every booking lands in your Sheet with an email alert to you.'}</p><div class="next" style="max-width:none;margin:20px 0 0"><div><span>1</span>Open a new Google Sheet, then Extensions, then Apps Script.</div><div><span>2</span>Paste the Aetheria Apps Script code, put your email in OWNER_EMAIL, then run setup once and allow access.</div><div><span>3</span>Click Deploy, New deployment, Web app. Set Who has access to Anyone, then copy the web app link.</div><div><span>4</span>Paste that link in CONFIG.sheetUrl at the top of the website code, then publish the site again.</div></div>`;
+};
+
+/* ---------- public trips from the Sheet ---------- */
+const refreshPublic = () => { renderHome(); renderTrips(); renderPk(); renderGal(); globe.setTrips(shown()); if (cur === 'book') renderBook(); };
+const loadPublicTrips = () => { if (!sheet.on()) return; sheet.get({ action: 'trips' }).then(d => { if (d && d.ok && d.trips && d.trips.length) { trips = d.trips.map(t => ({ ...t, show: t.show !== false && t.show !== 'FALSE' })); refreshPublic(); } }).catch(() => {}); };
+
+/* ---------- menu ---------- */
+$('menuBtn').addEventListener('click', () => { $('sheet').classList.add('open'); $('sheetX').focus(); });
+$('sheetX').addEventListener('click', () => $('sheet').classList.remove('open'));
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet') || e.target.closest('a')) $('sheet').classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') ['sheet', 'pinM', 'tripM', 'lb'].forEach(id => $(id).classList.remove('open')); });
+$('yr').textContent = new Date().getFullYear();
+
+/* =================== 3D GLOBE (plain canvas, no library) =================== */
+const globe = (() => {
+  const box = $('globe'), cv = $('gcv'), cx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const bits = Uint8Array.from(atob(MASK), c => c.charCodeAt(0));
+  const land = (lat, lon) => { let x = Math.floor((lon + 180) / 360 * MW) % MW; if (x < 0) x += MW; const y = Math.min(MH - 1, Math.max(0, Math.floor((90 - lat) / 180 * MH))); const i = y * MW + x; return (bits[i >> 3] >> (i & 7)) & 1; };
+  const D = Math.PI / 180;
+  const v3 = (lat, lon) => [Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D), Math.cos(lat * D) * Math.cos(lon * D)];
+  // land dots on a Fibonacci sphere
+  const N = coarse ? 14000 : 24000, g = Math.PI * (3 - Math.sqrt(5));
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), ph = i * g;
+    const x = Math.cos(ph) * r, z = Math.sin(ph) * r;
+    const lat = Math.asin(y) / D, lon = Math.atan2(x, z) / D;
+    if (land(lat, lon)) pts.push(x, y, z);
+  }
+  const P = new Float32Array(pts), NP = P.length / 3;
+  // graticule
+  const grat = [];
+  for (let lo = -180; lo < 180; lo += 30) { const l = []; for (let la = -80; la <= 80; la += 5) l.push(v3(la, lo)); grat.push(l); }
+  for (let la = -60; la <= 60; la += 30) { const l = []; for (let lo = -180; lo <= 180; lo += 5) l.push(v3(la, lo)); grat.push(l); }
+  let pins = [], arcs = [];
+  const home = v3(CONFIG.homeCity.lat, CONFIG.homeCity.lon);
+  const setTrips = list => {
+    pins = list.filter(t => isFinite(t.lat) && isFinite(t.lon)).map(t => ({ t, v: v3(t.lat, t.lon) }));
+    arcs = pins.map(p => {
+      const a = home, b = p.v, dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), om = Math.acos(dot), so = Math.sin(om) || 1, seg = [];
+      for (let i = 0; i <= 48; i++) { const f = i / 48, k1 = Math.sin((1 - f) * om) / so, k2 = Math.sin(f * om) / so, h = 1 + Math.sin(Math.PI * f) * Math.min(0.32, om * 0.22); seg.push([(a[0] * k1 + b[0] * k2) * h, (a[1] * k1 + b[1] * k2) * h, (a[2] * k1 + b[2] * k2) * h]); }
+      return seg;
+    });
+  };
+  // state
+  let W = 0, H = 0, R = 0, CX = 0, CY = 0, dpr = 1;
+  let ry = -121 * D, rx = 12 * D, vy = 0, vx = 0, oy = 0, ox = 0, toy = 0, tox = 0;
+  let drag = null, focus = null, flyT = null, idleAt = 0, running = false, visible = true, onPage = true, last = 0, t0 = performance.now();
+  const resize = () => {
+    const r = box.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    R = Math.min(W, H) * (W < 700 ? 0.4 : 0.37); CX = W / 2; CY = H / 2;
+  };
+  const rot = (v, out) => {
+    const cy = Math.cos(ry + oy), sy = Math.sin(ry + oy), cxr = Math.cos(rx + ox), sxr = Math.sin(rx + ox);
+    const x1 = v[0] * cy + v[2] * sy, z1 = -v[0] * sy + v[2] * cy;
+    out[0] = x1; out[1] = v[1] * cxr - z1 * sxr; out[2] = v[1] * sxr + z1 * cxr; return out;
+  };
+  const tmp = [0, 0, 0];
+  const vis = (q) => q[2] > 0 || (q[0] * q[0] + q[1] * q[1]) > 1.0;
+  const draw = (now) => {
+    const time = (now - t0) / 1000;
+    cx.clearRect(0, 0, W, H);
+    // atmosphere
+    let gr = cx.createRadialGradient(CX, CY, R * 0.9, CX, CY, R * 1.32);
+    gr.addColorStop(0, 'rgba(34,211,238,.28)'); gr.addColorStop(.35, 'rgba(56,120,255,.10)'); gr.addColorStop(1, 'rgba(34,211,238,0)');
+    cx.fillStyle = gr; cx.beginPath(); cx.arc(CX, CY, R * 1.32, 0, 7); cx.fill();
+    // body
+    gr = cx.createRadialGradient(CX - R * .35, CY - R * .4, R * .1, CX, CY, R);
+    gr.addColorStop(0, '#12305e'); gr.addColorStop(.7, '#081a38'); gr.addColorStop(1, '#050f24');
+    cx.fillStyle = gr; cx.beginPath(); cx.arc(CX, CY, R, 0, 7); cx.fill();
+    // ring back half
+    const ringA = time * 0.25, rr = 1.24, tilt = 0.42;
+    const ringPt = (a) => { const x = Math.cos(a) * rr, z = Math.sin(a) * rr; return [x, -z * Math.sin(tilt) * 0.55 + x * 0.12, z * Math.cos(tilt)]; };
+    const ring = (front) => {
+      cx.beginPath(); let st = false;
+      for (let i = 0; i <= 120; i++) { const a = i / 120 * Math.PI * 2, p = ringPt(a); if ((p[2] > 0) !== front) { st = false; continue; } const X = CX + p[0] * R, Y = CY - p[1] * R; if (!st) { cx.moveTo(X, Y); st = true; } else cx.lineTo(X, Y); }
+      cx.strokeStyle = front ? 'rgba(103,232,249,.55)' : 'rgba(103,232,249,.16)'; cx.lineWidth = 1.2; cx.stroke();
+      const pa = ringA % (Math.PI * 2), pp = ringPt(pa);
+      if ((pp[2] > 0) === front) { cx.fillStyle = front ? '#e6fdff' : 'rgba(230,253,255,.4)'; cx.beginPath(); cx.arc(CX + pp[0] * R, CY - pp[1] * R, front ? 3 : 2, 0, 7); cx.fill(); }
+    };
+    ring(false);
+    // graticule
+    cx.lineWidth = 0.8; cx.strokeStyle = 'rgba(120,190,255,.10)';
+    for (const l of grat) { cx.beginPath(); let st = false; for (const v of l) { rot(v, tmp); if (tmp[2] < 0) { st = false; continue; } const X = CX + tmp[0] * R, Y = CY - tmp[1] * R; if (!st) { cx.moveTo(X, Y); st = true; } else cx.lineTo(X, Y); } cx.stroke(); }
+    // land dots, bucketed by depth for fewer style changes
+    const cyy = Math.cos(ry + oy), syy = Math.sin(ry + oy), cxx = Math.cos(rx + ox), sxx = Math.sin(rx + ox);
+    const s = Math.max(1.1, R / 175);
+    const B = [[], [], [], []];
+    for (let i = 0; i < NP; i++) {
+      const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+      const x1 = x * cyy + z * syy, z1 = -x * syy + z * cyy, y2 = y * cxx - z1 * sxx, z2 = y * sxx + z1 * cxx;
+      if (z2 < 0.02) continue;
+      B[z2 > .75 ? 3 : z2 > .45 ? 2 : z2 > .2 ? 1 : 0].push(CX + x1 * R, CY - y2 * R);
+    }
+    const cols = ['rgba(120,200,255,.28)', 'rgba(140,215,255,.5)', 'rgba(170,232,255,.75)', 'rgba(220,250,255,.95)'];
+    for (let k = 0; k < 4; k++) { cx.fillStyle = cols[k]; const a = B[k], sz = s * (0.8 + k * 0.12); for (let j = 0; j < a.length; j += 2) cx.fillRect(a[j] - sz / 2, a[j + 1] - sz / 2, sz, sz); }
+    // rim light
+    gr = cx.createRadialGradient(CX, CY, R * .82, CX, CY, R);
+    gr.addColorStop(0, 'rgba(34,211,238,0)'); gr.addColorStop(1, 'rgba(103,232,249,.22)');
+    cx.fillStyle = gr; cx.beginPath(); cx.arc(CX, CY, R, 0, 7); cx.fill();
+    // arcs
+    arcs.forEach((seg, ai) => {
+      const on = focus && pins[ai] && pins[ai].t.id === focus;
+      cx.lineWidth = on ? 2 : 1.2;
+      cx.strokeStyle = on ? 'rgba(251,191,119,.85)' : 'rgba(103,232,249,.35)';
+      cx.beginPath(); let st = false; const q = [];
+      for (const v of seg) { rot(v, tmp); const ok = vis(tmp); const X = CX + tmp[0] * R, Y = CY - tmp[1] * R; q.push(ok ? [X, Y] : null); if (!ok) { st = false; continue; } if (!st) { cx.moveTo(X, Y); st = true; } else cx.lineTo(X, Y); }
+      cx.stroke();
+      const head = Math.floor(((time * 0.45 + ai * 0.17) % 1) * (q.length - 1)), hp = q[head];
+      if (hp) { cx.fillStyle = on ? '#ffd9a8' : '#c9f7ff'; cx.beginPath(); cx.arc(hp[0], hp[1], on ? 3 : 2.2, 0, 7); cx.fill(); }
+    });
+    // home + pins
+    rot(home, tmp);
+    if (tmp[2] > 0) { const X = CX + tmp[0] * R, Y = CY - tmp[1] * R; cx.fillStyle = '#fbbf77'; cx.beginPath(); cx.arc(X, Y, 4, 0, 7); cx.fill(); cx.font = '600 12px Inter, system-ui, sans-serif'; cx.fillStyle = 'rgba(251,226,190,.95)'; cx.fillText(CONFIG.homeCity.name, X + 8, Y + 4); }
+    pins.forEach((p, i) => {
+      rot(p.v, tmp); p.sx = CX + tmp[0] * R; p.sy = CY - tmp[1] * R; p.z = tmp[2];
+      if (tmp[2] < 0.05) return;
+      const on = p.t.id === focus, ph = (time * 0.9 + i * 0.3) % 1;
+      cx.strokeStyle = on ? `rgba(251,191,119,${1 - ph})` : `rgba(34,211,238,${(1 - ph) * .8})`; cx.lineWidth = 1.5;
+      cx.beginPath(); cx.arc(p.sx, p.sy, 4 + ph * (on ? 18 : 12), 0, 7); cx.stroke();
+      cx.fillStyle = on ? '#fbbf77' : '#22d3ee'; cx.beginPath(); cx.arc(p.sx, p.sy, on ? 5.5 : 4, 0, 7); cx.fill();
+      cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(p.sx, p.sy, 1.6, 0, 7); cx.fill();
+      if (on || (!focus && tmp[2] > .55 && W > 420)) {
+        const lab = p.t.place.split(',')[0]; cx.font = (on ? '700 14px ' : '600 12px ') + 'Inter, system-ui, sans-serif';
+        const tw = cx.measureText(lab).width, bx = p.sx + 12, by = p.sy - 26;
+        cx.fillStyle = on ? 'rgba(10,20,42,.85)' : 'rgba(10,20,42,.6)'; cx.beginPath(); cx.roundRect ? cx.roundRect(bx, by, tw + 16, 24, 8) : cx.rect(bx, by, tw + 16, 24); cx.fill();
+        cx.fillStyle = on ? '#ffe2bd' : 'rgba(220,245,255,.9)'; cx.fillText(lab, bx + 8, by + 16.5);
+      }
+    });
+    ring(true);
+  };
+  const angDiff = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
+  const tick = (now) => {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    if (flyT) {
+      const k = 1 - Math.pow(0.0025, dt);
+      ry += angDiff(ry, flyT[0]) * k; rx += (flyT[1] - rx) * k;
+      if (Math.abs(angDiff(ry, flyT[0])) < 0.002 && Math.abs(flyT[1] - rx) < 0.002) flyT = null;
+    } else if (!drag) {
+      ry += vy; rx += vx; vy *= Math.pow(0.05, dt); vx *= Math.pow(0.05, dt);
+      if (!reduce && !focus && now > idleAt) ry += 0.12 * dt;
+      rx += (Math.max(-0.9, Math.min(0.9, rx)) - rx) * 0.2;
+    }
+    if (focus && !drag && !flyT && now > idleAt + 9000) setFocus(null);
+    ox += (tox - ox) * Math.min(1, dt * 4); oy += (toy - oy) * Math.min(1, dt * 4);
+    draw(now);
+    requestAnimationFrame(tick);
+  };
+  const start = () => { if (running || !visible || !onPage || document.hidden) return; running = true; last = 0; requestAnimationFrame(tick); };
+  const stop = () => { running = false; };
+  const card = $('gcard');
+  const setFocus = (id, fly) => {
+    focus = id;
+    document.querySelectorAll('#chips .chip').forEach(c => c.classList.toggle('on', c.dataset.fly === id));
+    if (!id) { card.classList.add('hide'); return; }
+    const t = tripBy(id); if (!t) return;
+    if (fly !== false) flyT = [-t.lon * D, Math.max(-0.9, Math.min(0.9, t.lat * D))];
+    idleAt = performance.now() + 2000;
+    card.innerHTML = `<div class="row"><div class="thumb scene">${sceneHtml(t)}</div><div><small>${esc(t.days)} days · ${esc(t.region)}</small><h4>${esc(t.name)}</h4></div></div><p>${esc(t.tag)}. From <b>${money(t.price)}</b> per person.</p><a class="btn btn-p" href="#book" data-trip="${esc(t.id)}">Plan this trip</a>`;
+    card.classList.remove('hide'); box.classList.add('used');
+  };
+  // pointer
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), m: e.pointerType === 'mouse' }; flyT = null; vy = vx = 0; box.classList.add('drag', 'used'); try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) { if (e.pointerType === 'mouse') { const r = box.getBoundingClientRect(); toy = ((e.clientX - r.left) / r.width - 0.5) * 0.5; tox = ((e.clientY - r.top) / r.height - 0.5) * 0.35; } return; }
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+    const k = 1 / (R || 200) * 1.1;
+    ry += dx * k; vy = dx * k * 0.5;
+    if (drag.m || Math.abs(dy) > 0) { rx += dy * k; vx = dy * k * 0.5; }
+    idleAt = performance.now() + 4000;
+  });
+  const end = e => {
+    if (!drag) return;
+    const moved = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy), quick = performance.now() - drag.t < 400;
+    box.classList.remove('drag');
+    if (moved < 8 && quick && e.type === 'pointerup') {
+      const r = box.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top;
+      let best = null, bd = coarse ? 34 : 24;
+      pins.forEach(p => { if (p.z > 0.05) { const d = Math.hypot(p.sx - X, p.sy - Y); if (d < bd) { bd = d; best = p; } } });
+      if (best) setFocus(best.t.id);
+    }
+    drag = null; idleAt = performance.now() + 4000;
+  };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  box.addEventListener('pointerleave', () => { tox = toy = 0; });
+  $('chips').addEventListener('click', e => { const c = e.target.closest('[data-fly]'); if (c) { setFocus(c.dataset.fly); if (W < 960 && box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+  const io = new IntersectionObserver(en => { visible = en[0].isIntersecting; visible ? start() : stop(); }, { threshold: 0.02 });
+  io.observe(box);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  const ro = new ResizeObserver(() => { resize(); if (!running) draw(performance.now()); });
+  ro.observe(box);
+  resize();
+  return { setTrips, active: on => { onPage = on; if (on) { resize(); start(); } else stop(); }, focus: setFocus };
+})();
+
+/* ---------- boot ---------- */
+saveAll();
+refreshPublic();
+loadPublicTrips();
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

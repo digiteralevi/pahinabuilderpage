@@ -24,6 +24,7 @@
 ## Key links
 - Sales page: https://pahinabuilderpage.vercel.app/
 - Pro website samples (live demos): https://pahinabuilderpage.vercel.app/showcase
+- Travel agency sample (Travel Globe Pro, 3D globe hero): https://pahinabuilderpage.vercel.app/demo/aetheria-travel
 - Features: https://pahinabuilderpage.vercel.app/features
 - Business tools (Book, Orders + Stock, Pahina AI, CRM, Store, PAHINA CARD, Invites, Connect): https://pahinabuilderpage.vercel.app/suite
 - Pricing and inclusions: https://pahinabuilderpage.vercel.app/pricing
