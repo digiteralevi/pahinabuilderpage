@@ -24,7 +24,6 @@
 ## Key links
 - Sales page: https://pahinabuilderpage.vercel.app/
 - Pro website samples (live demos): https://pahinabuilderpage.vercel.app/showcase
-- Travel agency sample (Travel Globe Pro, 3D globe hero): https://pahinabuilderpage.vercel.app/demo/aetheria-travel
 - Travel agency sample (living 3D sea hero, sky follows the visitor's time): https://amihan-voyages-demo.vercel.app/
 - Resort sample (Grand Resort Pro): https://elanora-resort.vercel.app/
 - Features: https://pahinabuilderpage.vercel.app/features

@@ -44,21 +44,6 @@
   ]
  },
  {
-  "short": "Aetheria · Travel",
-  "name": "Aetheria Voyages",
-  "type": "Travel agency website · 8 pages",
-  "url": "https://pahinabuilderpage.vercel.app/demo/aetheria-travel",
-  "pro": "Pro template: Travel Globe Pro",
-  "blurb": "Travel agency site na may 3D globe sa hero. Iniikot ito ng bisita gamit ang daliri o mouse, tapos pipili ng lugar at makikita agad ang trips at presyo.",
-  "points": [
-   "8 pages: Home, Destinations, Packages, Booking, Gallery, About, Contact at Owner View",
-   "3D globe na sumusunod sa finger at mouse, may pins at flight path",
-   "Package compare: same place, tatlong paraan ng pag-travel",
-   "3-step booking na may summary, diretso sa Google Sheet at may email alert",
-   "Owner View (demo PIN 1234): bookings, inquiries at trip prices"
-  ]
- },
- {
   "short": "Dalbit · Café",
   "name": "Dalbit Café",
   "type": "Café and milk tea website · 4 pages",
