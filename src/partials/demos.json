@@ -15,6 +15,35 @@
   ]
  },
  {
+  "short": "Amihan · Travel",
+  "name": "Amihan Voyages",
+  "type": "Travel agency website · 3D sea hero",
+  "url": "https://amihan-voyages-demo.vercel.app/",
+  "pro": "Para sa travel agencies · may Travel Pro at Travel Globe Pro sa app",
+  "blurb": "Travel agency site na may gumagalaw na 3D na dagat sa hero. Sumusunod ang langit sa oras ng bisita: umaga, golden hour o gabi na may bituin.",
+  "points": [
+   "Live sky: nagbabago ang kulay ng buong site depende sa oras ng bisita",
+   "8 tour packages na may filter, presyo at day-by-day itinerary",
+   "Trip finder: saan, kailan at ilang travelers",
+   "Traveler reviews, FAQ at inquiry form para sa custom trip",
+   "Galaw kahit saan: scroll-drawn flight route, 3D tilt cards at moving ribbon"
+  ]
+ },
+ {
+  "short": "Élanora · Resort",
+  "name": "Élanora Resort",
+  "type": "Resort and restaurant website",
+  "url": "https://elanora-resort.vercel.app/",
+  "pro": "Pro template: Grand Resort Pro",
+  "blurb": "Resort site na parang five-star: pipili ang guest ng room at dates, magbu-book online, at makikita ng owner ang lahat ng booking sa isang lugar.",
+  "points": [
+   "Room pages na may photos, presyo at online booking",
+   "Restaurant menu, pool day at events",
+   "Concierge chat na sumasagot sa tanong ng guest",
+   "Owner View (demo PIN 2468): bookings at orders sa isang dashboard"
+  ]
+ },
+ {
   "short": "Aetheria · Travel",
   "name": "Aetheria Voyages",
   "type": "Travel agency website · 8 pages",
