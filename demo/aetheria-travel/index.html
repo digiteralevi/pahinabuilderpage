@@ -649,13 +649,17 @@ const stamp = () => { const d = new Date(); return ymd(d) + ' ' + pad(d.getHours
 const ico = n => '<svg class="ico"><use href="#i-' + n + '"/></svg>';
 
 /* ---------- data ---------- */
+/* Trip photos: free Unsplash License (free for commercial use, no credit needed).
+   El Nido unsplash.com/photos/F4jg3IbiIOE, Kyoto and Fuji unsplash.com/photos/Y0A9rXbn4x0,
+   Bali unsplash.com/photos/PvBECXDZw84, Santorini unsplash.com/photos/KDWcqPWGpKw,
+   Zermatt unsplash.com/photos/A7-w6hENnHM, Maldives unsplash.com/photos/iwZqmickJxA */
 const BASE_TRIPS = [
-  { id: 'elnido', name: 'El Nido lagoons and island hopping', place: 'El Nido, Palawan', region: 'Philippines', days: 6, price: 28900, tag: 'Private boat to the Big and Small Lagoons', lat: 11.2, lon: 119.4, scene: 'karst', show: true },
-  { id: 'kyoto', name: 'Kyoto temples and Mount Fuji', place: 'Kyoto and Fuji, Japan', region: 'Asia', days: 7, price: 78500, tag: 'Ryokan night with an onsen and kaiseki dinner', lat: 35.01, lon: 135.77, scene: 'fuji', show: true },
-  { id: 'bali', name: 'Ubud rice fields and Uluwatu cliffs', place: 'Bali, Indonesia', region: 'Asia', days: 6, price: 46900, tag: 'Pool villa in Ubud and a sunset cliff temple', lat: -8.51, lon: 115.26, scene: 'temple', show: true },
-  { id: 'santorini', name: 'Santorini caldera sunsets', place: 'Santorini, Greece', region: 'Europe', days: 8, price: 138000, tag: 'Cave suite with a caldera view', lat: 36.4, lon: 25.43, scene: 'caldera', show: true },
-  { id: 'zermatt', name: 'Swiss Alps and the Matterhorn', place: 'Zermatt, Switzerland', region: 'Europe', days: 8, price: 152000, tag: 'Scenic train ride and a glacier lookout', lat: 46.02, lon: 7.75, scene: 'alps', show: true },
-  { id: 'maldives', name: 'Maldives overwater villa escape', place: 'Baa Atoll, Maldives', region: 'Islands', days: 5, price: 119000, tag: 'Seaplane transfer and a reef snorkel day', lat: 5.15, lon: 73.0, scene: 'atoll', show: true }
+  { id: 'elnido', name: 'El Nido lagoons and island hopping', place: 'El Nido, Palawan', region: 'Philippines', days: 6, price: 28900, tag: 'Private boat to the Big and Small Lagoons', lat: 11.2, lon: 119.4, scene: 'karst', photo: 'https://images.unsplash.com/photo-1695051702427-1c24ce3682e7?auto=format&fit=crop&w=1200&h=750&q=75', show: true },
+  { id: 'kyoto', name: 'Kyoto temples and Mount Fuji', place: 'Kyoto and Fuji, Japan', region: 'Asia', days: 7, price: 78500, tag: 'Ryokan night with an onsen and kaiseki dinner', lat: 35.01, lon: 135.77, scene: 'fuji', photo: 'https://images.unsplash.com/photo-1762018824220-d4a9ebda2b28?auto=format&fit=crop&w=1200&h=750&q=75', show: true },
+  { id: 'bali', name: 'Ubud rice fields and Uluwatu cliffs', place: 'Bali, Indonesia', region: 'Asia', days: 6, price: 46900, tag: 'Pool villa in Ubud and a sunset cliff temple', lat: -8.51, lon: 115.26, scene: 'temple', photo: 'https://images.unsplash.com/photo-1559628233-100c798642d4?auto=format&fit=crop&w=1200&h=750&q=75', show: true },
+  { id: 'santorini', name: 'Santorini caldera sunsets', place: 'Santorini, Greece', region: 'Europe', days: 8, price: 138000, tag: 'Cave suite with a caldera view', lat: 36.4, lon: 25.43, scene: 'caldera', photo: 'https://images.unsplash.com/photo-1652179326115-943d168c4cb2?auto=format&fit=crop&w=1200&h=750&q=75', show: true },
+  { id: 'zermatt', name: 'Swiss Alps and the Matterhorn', place: 'Zermatt, Switzerland', region: 'Europe', days: 8, price: 152000, tag: 'Scenic train ride and a glacier lookout', lat: 46.02, lon: 7.75, scene: 'alps', photo: 'https://images.unsplash.com/photo-1710762635062-13bd1259cd18?auto=format&fit=crop&w=1200&h=750&q=75', show: true },
+  { id: 'maldives', name: 'Maldives overwater villa escape', place: 'Baa Atoll, Maldives', region: 'Islands', days: 5, price: 119000, tag: 'Seaplane transfer and a reef snorkel day', lat: 5.15, lon: 73.0, scene: 'atoll', photo: 'https://images.unsplash.com/photo-1697898109604-e06e88b15271?auto=format&fit=crop&w=1200&h=750&q=75', show: true }
 ];
 const PKGS = [
   { id: 'explorer', name: 'Explorer', mult: 1, blurb: 'Smart, comfy and easy on the budget.', incl: ['3 to 4-star hotels in central areas', 'Shared day tours with small groups', 'Airport transfers and daily breakfast', 'Your own planner on chat'] },
@@ -684,13 +688,15 @@ const seedInq = () => {
 };
 
 let trips = store.get('trips', null) || BASE_TRIPS.map(t => ({ ...t }));
+/* visitors who saved trips before photos were added still get the photos */
+trips.forEach(t => { const b = BASE_TRIPS.find(x => x.id === t.id); if (b && b.photo && !t.photo) t.photo = b.photo; });
 let bookings = store.get('bookings', null) || seedBookings();
 let inquiries = store.get('inq', null) || seedInq();
 const saveAll = () => { store.set('trips', trips); store.set('bookings', bookings); store.set('inq', inquiries); };
 const shown = () => trips.filter(t => t.show !== false);
 const tripBy = id => trips.find(t => t.id === id);
 
-/* ---------- illustrated scenes (used when a trip has no photo) ---------- */
+/* ---------- illustrated scenes (shown under the photo, and alone if a photo fails to load) ---------- */
 const SC = {
   karst: (u) => `<defs><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37a"/><stop offset=".55" stop-color="#ff8f8f"/><stop offset="1" stop-color="#6a7fd6"/></linearGradient><linearGradient id="w${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fd6c6"/><stop offset="1" stop-color="#0b5c7a"/></linearGradient></defs><rect width="400" height="250" fill="url(#s${u})"/><circle cx="292" cy="104" r="26" fill="#fff1c9" opacity=".9"/><path d="M-10 170 C10 90 40 70 62 92 C78 60 96 66 104 110 L112 170Z" fill="#2c4a6b"/><path d="M90 170 C104 120 124 104 140 122 C150 96 172 92 182 130 L190 170Z" fill="#20395a"/><path d="M300 170 C312 80 340 60 360 86 C372 66 396 70 410 120 L410 170Z" fill="#2c4a6b"/><path d="M236 170 C246 128 262 120 274 136 C282 122 296 126 300 170Z" fill="#183252"/><rect y="168" width="400" height="82" fill="url(#w${u})"/><path d="M0 182 H400 M30 196 H190 M220 206 H380 M60 222 H300" stroke="#bff6f0" stroke-opacity=".35" stroke-width="2"/><path d="M168 196 h44 l-6 9 h-32z" fill="#fff6e8"/><path d="M190 196 v-22 l14 22" fill="#fff" opacity=".9"/><path d="M150 201 h80" stroke="#0b5c7a" stroke-width="2"/>`,
   fuji: (u) => `<defs><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b6ff"/><stop offset=".6" stop-color="#ffc2c7"/><stop offset="1" stop-color="#ffe2c4"/></linearGradient></defs><rect width="400" height="250" fill="url(#s${u})"/><circle cx="96" cy="70" r="22" fill="#ff7a6b" opacity=".85"/><path d="M60 200 L200 64 L340 200Z" fill="#6c7fb8"/><path d="M200 64 L170 94 L186 90 L196 102 L208 90 L222 98 L230 94Z" fill="#fff"/><path d="M-10 210 C80 186 160 196 230 206 C300 214 360 196 410 200 V250 H-10Z" fill="#3d3a63"/><g fill="#2a2546"><rect x="300" y="120" width="8" height="92"/><path d="M276 132h56l-10-10h-36zM280 152h48l-9-9h-30zM284 172h40l-8-8h-24zM288 192h32l-7-7h-18z"/></g><g fill="#ff9fb3" opacity=".9"><circle cx="40" cy="190" r="16"/><circle cx="62" cy="178" r="13"/><circle cx="24" cy="176" r="11"/><circle cx="370" cy="196" r="14"/><circle cx="388" cy="182" r="11"/></g>`,

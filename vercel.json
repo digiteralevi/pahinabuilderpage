@@ -20,17 +20,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/demo/aetheria-travel",
-      "destination": "https://amihan-voyages-demo.vercel.app/",
-      "permanent": false
-    },
-    {
-      "source": "/demo/aetheria-travel/(.*)",
-      "destination": "https://amihan-voyages-demo.vercel.app/",
-      "permanent": false
-    }
   ]
 }
