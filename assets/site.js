@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var d = document, W = window;
-  var CHECKOUT = 'https://digitera-storefront.vercel.app/#pahina-builder-suite';
+  var CHECKOUT = 'https://shop.pahinabuilder.com/#pahina-builder-suite';
   var HOOK = 'https://script.google.com/macros/s/AKfycbwqDQmp7UJt5HOTbcLa-sOvhrW7FPxgkm2NyD6tJXynMFSe0KvEKrs4VY5KxPzh0als2g/exec';
   var page = d.body.getAttribute('data-page') || '';
   /* old one-page funnel links (#thankyou, #booking, #pricing...) now have their own pages */

@@ -71,7 +71,7 @@ def icon(n):
 
 def cta(text=None, cls='btn btn-lg'):
     t = text or 'Kunin ang Pahina Builder Suite'
-    return '<a class="%s" href="https://digitera-storefront.vercel.app/#pahina-builder-suite" data-checkout data-fc-cta>%s%s</a>' % (cls, html.escape(t), icon('arrow'))
+    return '<a class="%s" href="https://shop.pahinabuilder.com/#pahina-builder-suite" data-checkout data-fc-cta>%s%s</a>' % (cls, html.escape(t), icon('arrow'))
 
 def showcase(n):
     mob = ''

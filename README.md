@@ -13,7 +13,7 @@ Then run `python3 tools/build.py`. It writes index.html, showcase.html, features
 
 ## Keep
 - Google Search Console tag, Bing tag, canonical, GA4 (G-VXQTTVM3T1) with cta_click: in layout.html.
-- Checkout: https://digitera-storefront.vercel.app/#pahina-builder-suite (every `data-checkout` button).
+- Checkout: https://shop.pahinabuilder.com/#pahina-builder-suite (every `data-checkout` button).
 - Booking walkthrough and gift opt-in use the same Google Apps Script URLs as before.
 - Old one-page links (#thankyou, #booking, #pricing...) redirect to the new pages.
 
