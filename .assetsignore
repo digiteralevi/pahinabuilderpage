@@ -1,0 +1,14 @@
+# Not uploaded to Cloudflare (source, build tool and config files).
+.git
+.github
+.gitignore
+.wrangler
+.dev.vars
+node_modules
+src
+tools
+README.md
+CLAUDE.md
+vercel.json
+wrangler.jsonc
+.assetsignore

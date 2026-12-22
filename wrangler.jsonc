@@ -1,0 +1,12 @@
+{
+  // Pahina Builder Suite sales page on Cloudflare Workers (static files only, no Worker code, Free plan).
+  // Custom domain is added in the Cloudflare dashboard (Settings, Domains & Routes).
+  "name": "pahinabuilderpage",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    // Same as Vercel cleanUrls + trailingSlash false: /pricing serves pricing.html, /pricing.html and /pricing/ redirect to /pricing.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
