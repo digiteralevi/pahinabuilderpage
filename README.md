@@ -18,6 +18,6 @@ Then run `python3 tools/build.py`. It writes index.html, showcase.html, features
 - Old one-page links (#thankyou, #booking, #pricing...) redirect to the new pages.
 
 ## Cloudflare (since Dec 22, 2026)
-- Runs as a static Cloudflare Worker (no Worker code): `wrangler.jsonc`, `.assetsignore` (keeps src/, tools/, README and config files out of the upload), `_headers` (the cache rules from vercel.json).
+- Runs as a static Cloudflare Worker: `wrangler.jsonc`, `.assetsignore` (keeps src/, tools/, README and config files out of the upload), `_headers` (the cache rules from vercel.json). `worker.js` only runs for /img/card-demo.mp4 so Safari can play it (206 range answers); add a new video path to `run_worker_first` in wrangler.jsonc.
 - `html_handling: drop-trailing-slash` works like Vercel cleanUrls: /pricing serves pricing.html.
 - After editing, run `python3 tools/build.py` and commit the built pages; Cloudflare deploys from Git by itself.

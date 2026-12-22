@@ -12,3 +12,4 @@ CLAUDE.md
 vercel.json
 wrangler.jsonc
 .assetsignore
+worker.js
