@@ -1,6 +1,6 @@
 # pahinabuilderpage
 
-Sales funnel site for **Pahina Builder Suite** (https://pahinabuilderpage.vercel.app), multi-page.
+Sales funnel site for **Pahina Builder Suite** (https://pahinabuilder.com), multi-page.
 
 ## Edit
 - Pages: `src/pages/*.html` (first line = JSON meta: title, desc, page, path).

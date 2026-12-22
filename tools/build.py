@@ -12,7 +12,7 @@ import json, os, re, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
-SITE = 'https://pahinabuilderpage.vercel.app'
+SITE = 'https://pahinabuilder.com'
 
 def rd(p):
     with open(os.path.join(SRC, p), encoding='utf-8') as f:

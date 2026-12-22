@@ -22,17 +22,17 @@
 - Buyers may build unlimited pages for clients. Reselling the app itself requires the separate White Label license.
 
 ## Key links
-- Sales page: https://pahinabuilderpage.vercel.app/
-- Pro website samples (live demos): https://pahinabuilderpage.vercel.app/showcase
+- Sales page: https://pahinabuilder.com/
+- Pro website samples (live demos): https://pahinabuilder.com/showcase
 - Travel agency sample (living 3D sea hero, sky follows the visitor's time): https://amihan-voyages-demo.vercel.app/
 - Resort sample (Grand Resort Pro): https://elanora-resort.vercel.app/
-- Features: https://pahinabuilderpage.vercel.app/features
-- Business tools (Book, Orders + Stock, Pahina AI, CRM, Store, PAHINA CARD, Invites, Connect): https://pahinabuilderpage.vercel.app/suite
-- Pricing and inclusions: https://pahinabuilderpage.vercel.app/pricing
-- Book a free walkthrough or request a free sample page: https://pahinabuilderpage.vercel.app/book
-- FAQ: https://pahinabuilderpage.vercel.app/faq
+- Features: https://pahinabuilder.com/features
+- Business tools (Book, Orders + Stock, Pahina AI, CRM, Store, PAHINA CARD, Invites, Connect): https://pahinabuilder.com/suite
+- Pricing and inclusions: https://pahinabuilder.com/pricing
+- Book a free walkthrough or request a free sample page: https://pahinabuilder.com/book
+- FAQ: https://pahinabuilder.com/faq
 - Buy Pahina Builder Suite: https://digitera-storefront.vercel.app/#pahina-builder-suite
-- Master Guide: https://pahinabuilderguide38.vercel.app/
+- Master Guide: https://guide.pahinabuilder.com/
 - Contact on Messenger: https://www.messenger.com/t/118441451362301
 
 ## About the maker

@@ -13,4 +13,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://pahinabuilderpage.vercel.app/sitemap.xml
+Sitemap: https://pahinabuilder.com/sitemap.xml
