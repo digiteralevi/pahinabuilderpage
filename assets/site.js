@@ -32,6 +32,72 @@
     a.addEventListener('click', function () { track('begin_checkout', { value: 3495, currency: 'PHP', items: [{ item_name: 'Pahina Builder Suite' }] }); });
   });
 
+  /* light / dark (dark is the default; the choice is remembered on this device) */
+  var tt = $('.theme-tog');
+  if (tt) tt.addEventListener('click', function () {
+    var h = d.documentElement, n = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; h.setAttribute('data-theme', n);
+    var m = $('meta[name=theme-color]'); if (m) m.content = n === 'dark' ? '#0F1115' : '#F6F6F4';
+    try { localStorage.setItem('pb_site_theme', n); } catch (e) {}
+  });
+
+  var STILL = matchMedia('(prefers-reduced-motion:reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  function go(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  /* Home hero: idle clip, one hello, then she follows the cursor. hero-follow.mp4 is 39 single frames:
+     0 = looks left, 20 = looks at you, 38 = looks right. The cursor picks the frame. */
+  (function () {
+    var R = $('#lh'); if (!R || STILL) return;
+    var S = $('#lh-stage'), V = {}, cur = '', vis = true, N = 39, MID = 20, pos = MID, want = MID, raf = 0, calm = 0, buy = false, ready = false;
+    $$('video', S).forEach(function (v) { v.muted = true; V[v.getAttribute('data-k')] = v; });
+    function load(k) { var v = V[k], u = v.getAttribute('data-src'); if (u) { v.removeAttribute('data-src'); v.preload = 'auto'; v.src = u; } return v; }
+    function show(k) {
+      if (cur === k) return; var v = load(k);
+      if (v.readyState < 2) { v.addEventListener('loadeddata', function () { if (next === k) show(k); }, { once: true }); return; }
+      var old = V[cur]; cur = k; for (var n in V) V[n].classList.toggle('on', n === k);
+      if (k !== 'follow' && vis) { if (k !== 'idle') v.currentTime = 0; go(v); }
+      if (old) setTimeout(function () { if (V[cur] !== old) old.pause(); }, 400);
+    }
+    var next = ''; function to(k) { next = k; show(k); }
+    /* the follow clip is kept in memory, so every frame is there at once */
+    function getFollow() { var v = V.follow, u = v.getAttribute('data-src'); if (!u || !W.fetch) return; v.removeAttribute('data-src');
+      fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { v.preload = 'auto'; v.src = URL.createObjectURL(b); v.addEventListener('loadeddata', function () { ready = true; v.currentTime = (MID + .5) / 24; }, { once: true }); v.load(); }).catch(function () {}); }
+    function step() {
+      raf = 0; pos += (want - pos) * .2; if (Math.abs(want - pos) < .3) pos = want;
+      var v = V.follow, t = (Math.round(pos) + .5) / 24; if (!v.seeking && Math.abs(v.currentTime - t) > .01) v.currentTime = t;
+      if (pos !== want || v.seeking || Math.abs(v.currentTime - t) > .01) raf = requestAnimationFrame(step);
+    }
+    function aim(cx) {
+      if (!ready || buy) return; var r = S.getBoundingClientRect(), face = r.left + r.width * .64, lim = cx < face ? face - R.getBoundingClientRect().left : R.getBoundingClientRect().right - face;
+      var k = Math.max(-1, Math.min(1, (cx - face) / Math.max(120, lim * .8)));
+      want = k < 0 ? MID + k * MID : MID + k * (N - 1 - MID);
+      if (cur !== 'follow') { pos = MID; to('follow'); }
+      if (!raf) raf = requestAnimationFrame(step);
+      clearTimeout(calm); calm = setTimeout(rest, 4000);
+    }
+    function rest() { clearTimeout(calm); if (buy) return; want = MID; if (cur === 'follow' && !raf) raf = requestAnimationFrame(step); setTimeout(function () { if (want === MID && !buy) to('idle'); }, 420); }
+    R.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') aim(e.clientX); });
+    R.addEventListener('mouseleave', rest);
+    S.addEventListener('touchmove', function (e) { getFollow(); aim(e.touches[0].clientX); }, { passive: true });
+    S.addEventListener('touchstart', function (e) { getFollow(); aim(e.touches[0].clientX); }, { passive: true });
+    var b = $('[data-checkout]', R);
+    if (b) { b.addEventListener('mouseenter', function () { buy = true; clearTimeout(calm); to('present'); }); b.addEventListener('mouseleave', function () { buy = false; rest(); }); }
+    V.center.addEventListener('ended', function () { if (cur === 'center') to('idle'); });
+    to('center');
+    var fine = matchMedia('(pointer:fine)').matches;
+    function later() { setTimeout(function () { load('idle'); if (fine) { getFollow(); load('present'); } }, 300); }
+    if (d.readyState === 'complete') later(); else addEventListener('load', later);
+    if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; var v = V[cur]; if (!v || cur === 'follow') return; if (vis) go(v); else v.pause(); }).observe(S);
+  })();
+
+  /* Worlds: the picture under the cursor opens and plays */
+  (function () {
+    var R = $('#worlds'); if (!R) return; var L = $$('.world', R), seen = false;
+    function play(b) { var v = $('video', b); if (STILL) return; if (v.getAttribute('data-src')) { v.muted = true; v.src = v.getAttribute('data-src'); v.removeAttribute('data-src'); v.addEventListener('playing', function () { v.classList.add('rdy'); }, { once: true }); } if (seen) go(v); }
+    function open(b) { L.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); if (!on) $('video', x).pause(); }); play(b); }
+    L.forEach(function (b) { b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(b); }); b.addEventListener('click', function () { open(b); }); b.addEventListener('focus', function () { if (b.matches(':focus-visible')) open(b); }); });
+    if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; var b = $('.on', R); if (seen) play(b); else $('video', b).pause(); }, { threshold: .15 }).observe(R);
+  })();
+
   /* reveal on scroll */
   if ('IntersectionObserver' in W) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
