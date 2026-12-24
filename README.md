@@ -11,6 +11,12 @@ Sales funnel site for **Pahina Builder Suite** (https://pahinabuilder.com), mult
 
 Then run `python3 tools/build.py`. It writes index.html, showcase.html, features.html, suite.html, pricing.html, free-course.html, faq.html, thank-you.html and sitemap.xml.
 
+## Look (Dec 24, 2026): Ink and Marigold
+- Ink text on paper (#F6F6F4), marigold (#F0BE4A) only as the highlighter (`.gt`) and on buy buttons (`data-checkout`). No purple, gradients, glows, glass, or sparkle and wand icons.
+- App screenshots in `img/` were taken from the app with the same look. The beach resort page inside them is a sample made for the pictures. Pahina Book and PAHINA CARD pictures still show their old look; replace them when those apps change.
+- The old purple hero video is no longer used on the home page (still on Cloudinary).
+- After changing `assets/site.css`, raise `?v=` in layout.html.
+
 ## Keep
 - Google Search Console tag, Bing tag, canonical, GA4 (G-VXQTTVM3T1) with cta_click: in layout.html.
 - Checkout: https://shop.pahinabuilder.com/#pahina-builder-suite (every `data-checkout` button).
