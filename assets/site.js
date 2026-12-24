@@ -7,7 +7,7 @@
   var page = d.body.getAttribute('data-page') || '';
   /* old one-page funnel links (#thankyou, #booking, #pricing...) now have their own pages */
   if (page === 'index' && location.hash) {
-    var OLD = { thankyou: '/thank-you', 'thank-you': '/thank-you', upsell: '/pricing', downsell: '/pricing', pricing: '/pricing', checkout: '/pricing', booking: '/book', contact: '/book', about: '/book', services: '/features', faq: '/faq', 'start-project': '/book#start-project' };
+    var OLD = { thankyou: '/thank-you', 'thank-you': '/thank-you', upsell: '/pricing', downsell: '/pricing', pricing: '/pricing', checkout: '/pricing', booking: '/free-course', contact: '/free-course', about: '/free-course', services: '/features', faq: '/faq', 'start-project': '/free-course#start-project' };
     var go = OLD[location.hash.slice(1).toLowerCase()]; if (go) { location.replace(go); return; }
   }
   function $(s, r) { return (r || d).querySelector(s); }
@@ -128,7 +128,7 @@
   /* Free gift: Pahina Studio (lead magnet). Shows once, after real interest (45% scroll or 35s), never on booking/thank-you pages */
   var GK = 'fc_gift_Pahina_Builder_Suite';
   var gift = d.getElementById('gift');
-  if (gift && !store(GK) && !/book|thanks/.test(page)) {
+  if (gift && !store(GK) && !/free-course|thanks/.test(page)) {
     var gShown = false;
     function gOpen() { if (gShown || store(GK) || $('.modal.open') || (box && box.classList.contains('open'))) return; gShown = true; openM('gift'); }
     setTimeout(gOpen, 35000);

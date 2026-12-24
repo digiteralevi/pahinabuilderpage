@@ -95,7 +95,7 @@ def shortcodes(s):
     return s
 
 NAV = [('index', '/', 'Home'), ('showcase', '/showcase', 'Pro Samples'), ('features', '/features', 'Features'),
-       ('suite', '/suite', 'Business Tools'), ('pricing', '/pricing', 'Presyo'), ('book', '/book', 'Book a Demo'), ('faq', '/faq', 'FAQ')]
+       ('suite', '/suite', 'Business Tools'), ('pricing', '/pricing', 'Presyo'), ('free-course', '/free-course', 'Free Course'), ('faq', '/faq', 'FAQ')]
 
 def build():
     layout = rd('partials/layout.html')
