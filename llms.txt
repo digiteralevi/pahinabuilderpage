@@ -24,7 +24,7 @@
 - Payment: GCash, Maya or bank transfer. Access (app link, guide link and license key) arrives by email in less than 24 hours after payment and receipt.
 - Updates and support are included.
 - Refund policy is fix-first: report a problem within 3 days, it is fixed within 48 hours, and a refund is given only if it cannot be fixed.
-- Buyers may build unlimited pages for clients. Reselling the app itself requires the separate White Label license.
+- Buyers may build unlimited pages for clients. Reselling the app itself requires the separate White Label license (PHP 12,520 one-time): minimum resale price PHP 3,495, setup support included, app updates not included. Terms: https://pahinabuilder.com/white-label
 
 ## Key links
 - Sales page: https://pahinabuilder.com/
