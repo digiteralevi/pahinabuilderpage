@@ -12,12 +12,17 @@
 - Funnel pages: opt-in, sales, upsell, downsell, thank-you, about, services, contact and booking.
 - Checkout and payment options, booking, FAQ chatbot, opt-in with free gift, coupons and order bump.
 - Built-in SEO for every page: title and description, social sharing tags, structured data, sitemap, robots.txt and llms.txt in the export.
+- Strategist Studio: strategy brief, website audit, proposal PDF and a script that explains the page to the client.
+- Interactive first screens: Splash Flavor, Box Builder, Pizza Builder, Plate Carousel, Portfolio Hero and Living Image.
+- Inspect My Website and Test Website check buttons, forms, cart and phone view before publishing.
+- Owner View: a private dashboard for bookings, orders, prices and stock using a Google Sheet.
 - Editing tools: edit text and images, move and reorder sections, AI assistant, versions and undo.
 
 ## Pricing
 - One-time payment of PHP 3,495. No monthly software subscription.
 - Uses the buyer's own free Google Gemini API key; Gemini free-tier daily usage limits apply.
-- Access is delivered automatically by email after payment (app link, guide link and license key).
+- Payment: GCash, Maya or bank transfer. Access (app link, guide link and license key) arrives by email in less than 24 hours after payment and receipt.
+- Updates and support are included.
 - Refund policy is fix-first: report a problem within 3 days, it is fixed within 48 hours, and a refund is given only if it cannot be fixed.
 - Buyers may build unlimited pages for clients. Reselling the app itself requires the separate White Label license.
 
