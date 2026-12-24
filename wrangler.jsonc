@@ -11,6 +11,6 @@
     "not_found_handling": "none",
     "binding": "ASSETS",
     // Only the video goes through worker.js (Safari needs 206 range answers to play it). Everything else is a plain static file.
-    "run_worker_first": ["/img/card-demo.mp4"]
+    "run_worker_first": ["/img/card-demo.mp4", "/img/splash.mp4"]
   }
 }
