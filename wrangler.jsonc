@@ -10,7 +10,7 @@
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "none",
     "binding": "ASSETS",
-    // Only the video goes through worker.js (Safari needs 206 range answers to play it). Everything else is a plain static file.
-    "run_worker_first": ["/img/card-demo.mp4"]
+    // Only the videos go through worker.js (Safari needs 206 range answers to play it). Everything else is a plain static file.
+    "run_worker_first": ["/img/card-demo.mp4", "/img/pizza-builder.mp4"]
   }
 }

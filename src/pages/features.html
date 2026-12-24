@@ -67,7 +67,7 @@
         <p>Tatlong segundo lang ang ibinibigay ng bisita bago mag-scroll palayo. Kaya may interactive first screens na sa Pahina na napaglalaruan ng customer, hindi lang tinitingnan.</p>
         <ul class="checks">
           <li>{{i:check}}<span><b>Splash Flavor</b>Totoong picture ng produkto mo, nakalubog sa gumagalaw na tubig. Isang swipe, sasabog ang splash at lalabas ang susunod na flavor. Isang malinaw na picture bawat flavor lang ang i-a-upload mo.</span></li>
-          <li>{{i:check}}<span><b>Box Builder at Pizza Builder</b>Ang customer mismo ang pupuno ng box o maglalagay ng toppings, kita agad ang total.</span></li>
+          <li>{{i:check}}<span><b>Box Builder</b>Ang customer mismo ang pupuno ng box, kita agad ang total.</span></li>
           <li>{{i:check}}<span><b>Plate Carousel at Portfolio Hero</b>Umiikot na dishes para sa restaurants. Para sa freelancers, ikaw sa video, tumitingin kung nasaan ang mouse.</span></li>
           <li>{{i:check}}<span><b>Living Image</b>Dahan-dahang gumagalaw at nagpapalit ang hero photos, kaya hindi mukhang ordinaryong picture.</span></li>
         </ul>
@@ -77,7 +77,24 @@
       <div class="shot rv d1"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Splash Flavor · drinks</span></div><video src="https://res.cloudinary.com/dqo0bc4u/video/upload/v1798088558/splash_xnxtoq.mp4" poster="/img/splash-real.webp" muted loop playsinline autoplay preload="none" width="1200" height="750" aria-label="Splash Flavor: the can dives into moving water and splashes into the next flavor" style="display:block;width:100%;height:auto"></video></div></div>
     </div>
 
-    <div class="frow" id="edit">
+    <div class="frow" id="pizza">
+      <div class="ftxt rv">
+        <span class="tag">Pizza Builder</span>
+        <h3>Ang customer mismo <span class="serif gt">ang gagawa ng pizza niya.</span></h3>
+        <p>Pipili siya ng size, pipindot ng topping, at babagsak iyon sa pizza sa harap niya. Kada dagdag, kita niya agad ang bagong total.</p>
+        <ul class="checks">
+          <li>{{i:check}}<span><b>Buo o kalahati</b>Pepperoni sa buong pizza, mushrooms sa kaliwa, basil sa kanan. Siya ang bahala.</span></li>
+          <li>{{i:check}}<span><b>Malinaw ang order</b>Pagpindot ng Order, nakasulat na sa order form ang size, toppings at kung saang kalahati.</span></li>
+          <li>{{i:check}}<span><b>Kasya sa isang screen ng phone</b>Kita ang pizza habang pumipili ng toppings, hindi na kailangang mag-scroll.</span></li>
+          <li>{{i:check}}<span><b>Sarili mong pictures</b>Isang picture ng pizza mula sa itaas at isa bawat topping. Wala pa? May sample pictures na sa app.</span></li>
+        </ul>
+        <div class="helps"><b>Paano ka nito tutulungan:</b> may maipapakita kang demo sa pizza shop na puwede nilang subukan agad sa phone nila.</div>
+        <div class="cta-row" style="margin-top:18px"><a class="btn btn-ghost" href="/demo/pizza" target="_blank" rel="noopener">Gumawa ng sample pizza{{i:ext}}</a></div>
+      </div>
+      <div class="shot rv d1"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Pizza Builder · food</span></div><video src="/img/pizza-builder.mp4" poster="/img/pizza-builder.webp" muted loop playsinline autoplay preload="none" width="1200" height="750" aria-label="Pizza Builder: toppings fall on the pizza and the total changes" style="display:block;width:100%;height:auto"></video></div></div>
+    </div>
+
+    <div class="frow rev" id="edit">
       <div class="ftxt rv">
         <span class="tag">05 · Editing</span>
         <h3>I-click at i-edit. O <span class="serif gt">utusan lang ang AI.</span></h3>
@@ -93,7 +110,7 @@
       <div class="shot shot-stack rv d1"><img src="/img/g-ai-assistant.webp" alt="AI Assistant editing a generated page" width="1600" height="1000" loading="lazy"><img class="sub" src="/img/g-page-studio.webp" alt="Page Studio panel" width="1600" height="1000" loading="lazy" style="width:52%"></div>
     </div>
 
-    <div class="frow rev" id="check">
+    <div class="frow" id="check">
       <div class="ftxt rv">
         <span class="tag">06 · Quality check</span>
         <h3>Mahuli mo ang mali <span class="serif gt">bago ang client.</span></h3>
@@ -108,7 +125,7 @@
       <div class="shot rv d1"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Inspect My Website</span></div><img src="/img/new-inspect.webp" alt="Inspect My Website dashboard with quick check, full audit and order flow test" width="1180" height="512" loading="lazy"></div></div>
     </div>
 
-    <div class="frow" id="copy">
+    <div class="frow rev" id="copy">
       <div class="ftxt rv">
         <span class="tag">07 · Copy at content</span>
         <h3>Copy na tunog tao, <span class="serif gt">at nagbebenta.</span></h3>
@@ -125,7 +142,7 @@
       <div class="shot rv d1"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Social Manager</span></div><img src="/img/social-manager.webp" alt="Social Manager: one source, posts for every channel" width="1600" height="1000" loading="lazy"></div></div>
     </div>
 
-    <div class="frow rev" id="pay">
+    <div class="frow" id="pay">
       <div class="ftxt rv">
         <span class="tag">08 · Payments sa generated pages</span>
         <h3>Ang website ng client mo, <span class="serif gt">tumatanggap ng bayad.</span></h3>
@@ -141,7 +158,7 @@
       <div class="shot shot-stack rv d1"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Payment</span></div><img src="/img/payments.webp" alt="Universal Payment Gateway Router in Pahina Builder" width="1600" height="1000" loading="lazy"></div><img class="sub" src="/img/g-gcash-checkout.webp" alt="GCash payment popup and thank-you page on a generated page" width="800" height="800" loading="lazy" style="width:40%"></div>
     </div>
 
-    <div class="frow" id="ads">
+    <div class="frow rev" id="ads">
       <div class="ftxt rv">
         <span class="tag">09 · Ads at prompts</span>
         <h3>Hindi lang page. <span class="serif gt">Pati traffic papunta dito.</span></h3>
@@ -157,7 +174,7 @@
       <div class="shot rv d1"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Ads &amp; Prompts</span></div><img src="/img/ads-lab.webp" alt="Ads and Prompts tab: Ads Analyzer, Strategist, Messenger Ad Kit, Ads Report" width="1600" height="1000" loading="lazy"></div></div>
     </div>
 
-    <div class="frow rev" id="track">
+    <div class="frow" id="track">
       <div class="ftxt rv">
         <span class="tag">10 · Tracking, SEO at automation</span>
         <h3>Makikita ng client ang traffic. <span class="serif gt">Makikita sila ng Google.</span></h3>
