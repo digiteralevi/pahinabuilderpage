@@ -36,7 +36,7 @@
   var tt = $('.theme-tog');
   if (tt) tt.addEventListener('click', function () {
     var h = d.documentElement, n = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; h.setAttribute('data-theme', n);
-    var m = $('meta[name=theme-color]'); if (m) m.content = n === 'dark' ? '#0F1115' : '#F6F6F4';
+    var m = $('meta[name=theme-color]'); if (m) m.content = n === 'dark' ? '#101216' : '#F5F5F3';
     try { localStorage.setItem('pb_site_theme', n); } catch (e) {}
   });
 

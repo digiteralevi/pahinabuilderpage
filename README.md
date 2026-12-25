@@ -17,7 +17,7 @@ Then run `python3 tools/build.py`. It writes index.html, showcase.html, features
 - Worlds (`#worlds`): the picture under the cursor opens and plays. New videos in `img/` must match a path in `run_worker_first` (wrangler.jsonc), or Safari cannot play them.
 
 ## Look (Dec 24, 2026): Ink and Marigold
-- Light version: ink text on paper (#F6F6F4), marigold (#F0BE4A) only as the highlighter (`.gt`) and on buy buttons (`data-checkout`). No purple, gradients, glows, glass, or sparkle and wand icons.
+- Light version: ink text on paper (#F5F5F3), marigold (#F5A70A) only as the highlighter (`.gt`) and on buy buttons (`data-checkout`). No purple, gradients, glows, glass, or sparkle and wand icons.
 - App screenshots in `img/` were taken from the app with the same look. The beach resort page inside them is a sample made for the pictures. Pahina Book and PAHINA CARD pictures still show their old look; replace them when those apps change.
 - After changing `assets/site.css`, raise `?v=` in layout.html.
 
