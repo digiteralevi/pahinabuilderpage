@@ -15,6 +15,36 @@
   ]
  },
  {
+  "short": "Theo Marlin · VA Portfolio",
+  "name": "Theo Marlin",
+  "type": "VA at freelancer portfolio · 17 pages",
+  "url": "/demo/portfolio",
+  "pro": "Pro template: Studio Portfolio Pro",
+  "blurb": "Para sa'yo mismo ito, VA. Ang mga gawa mo, parang palabas sa sinehan. Pag tinanong ka ng \"may portfolio ka ba?\", link na lang ang ise-send mo.",
+  "points": [
+   "Projector screen na nagpe-play ng projects mo, at sumasabay ang ilaw ng kuwarto",
+   "Sariling case study page ang bawat project",
+   "Services, packages at hours estimator",
+   "Booking ng call, ayon sa oras ng client saan man siya",
+   "Project inquiry form at Owner View (demo PIN: kahit anong 4 digits)"
+  ]
+ },
+ {
+  "short": "Kulora · Clothing",
+  "name": "Kulora",
+  "type": "Clothing store website",
+  "url": "/demo/boutique",
+  "pro": "Pro template: Boutique Pro",
+  "blurb": "Parang pumasok ka talaga sa boutique. Nakasampay ang mga damit, hihilahin mo ang rail, at nagpapalit ang kulay ng pader sa bawat piraso.",
+  "points": [
+   "Shop, product pages, bag at checkout na may GCash receipt upload",
+   "Size finder, para alam ng buyer ang size niya",
+   "Fitting appointment, lookbook, gift cards at custom orders",
+   "Delivery fees at promo code",
+   "Owner View (demo PIN: kahit anong 4 digits): orders, stock at presyo"
+  ]
+ },
+ {
   "short": "Amihan · Travel",
   "name": "Amihan Voyages",
   "type": "Travel agency website · 3D sea hero",

@@ -31,6 +31,8 @@
 - Sales page: https://pahinabuilder.com/
 - Pro website samples (live demos): https://pahinabuilder.com/showcase
 - Restaurant sample (Family Table Pro): https://pahinabuilder.com/demo/table
+- Virtual assistant portfolio sample (Studio Portfolio Pro): https://pahinabuilder.com/demo/portfolio
+- Clothing store sample (Boutique Pro): https://pahinabuilder.com/demo/boutique
 - Travel agency sample (living 3D sea hero, sky follows the visitor's time): https://amihan-voyages-demo.vercel.app/
 - Resort sample (Grand Resort Pro): https://elanora-resort.vercel.app/
 - Features: https://pahinabuilder.com/features
