@@ -1,17 +1,17 @@
 [
  {
-  "short": "Velluto · Italian",
-  "name": "Velluto Cucina Italiana",
-  "type": "Restaurant website · 7 pages",
-  "url": "https://velluto-demo-fawn.vercel.app/",
-  "pro": "Pro template: Italian Pizza Pro",
-  "blurb": "Isang fine-dining restaurant site na parang ginastusan ng malaking agency. Pero ang totoong bida: kumikita ito habang tulog ang owner.",
+  "short": "Ikot · Family Table",
+  "name": "Ikot",
+  "type": "Restaurant website · Set your table",
+  "url": "/demo/table",
+  "pro": "Pro template: Family Table Pro",
+  "blurb": "Restaurant site na naiikot ang mesa. Nakaupo na ang customer bago pa siya dumating: siya ang magdadagdag ng upuan, pipili ng ulam, at magbo-book.",
   "points": [
-   "7 pages: Home, Our Story, Menu, Chef's Corner, Gallery, Reservations, Visit Us",
-   "124-dish menu na may search at Add to order",
-   "4-step table reservation na may deposit QR at receipt upload",
-   "Bookings at orders diretso sa Google Sheet, may email alert",
-   "Owner View dashboard (demo PIN 2468) at dark/light mode"
+   "Set your table: dagdag ng upuan at ulam, at makikita kung kasya na sa lahat",
+   "Booking ng table na puwedeng ihanda na ang pagkain bago dumating",
+   "Order para sa pick up, delivery o sa mesa, may GCash at receipt upload",
+   "Page para sa bawat ulam, menu na may search, set meals, events at gallery",
+   "Owner View (demo PIN: kahit anong 4 digits): bookings, orders, presyo at sold out"
   ]
  },
  {
@@ -41,6 +41,21 @@
    "Restaurant menu, pool day at events",
    "Concierge chat na sumasagot sa tanong ng guest",
    "Owner View (demo PIN 2468): bookings at orders sa isang dashboard"
+  ]
+ },
+ {
+  "short": "Velluto · Italian",
+  "name": "Velluto Cucina Italiana",
+  "type": "Restaurant website · 7 pages",
+  "url": "https://velluto-demo-fawn.vercel.app/",
+  "pro": "Pro template: Italian Pizza Pro",
+  "blurb": "Isang fine-dining restaurant site na parang ginastusan ng malaking agency. Pero ang totoong bida: kumikita ito habang tulog ang owner.",
+  "points": [
+   "7 pages: Home, Our Story, Menu, Chef's Corner, Gallery, Reservations, Visit Us",
+   "124-dish menu na may search at Add to order",
+   "4-step table reservation na may deposit QR at receipt upload",
+   "Bookings at orders diretso sa Google Sheet, may email alert",
+   "Owner View dashboard (demo PIN 2468) at dark/light mode"
   ]
  },
  {
