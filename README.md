@@ -36,3 +36,4 @@ Then run `python3 tools/build.py`. It writes index.html, showcase.html, features
 ## Family Table Pro sample (Dec 25, 2026)
 - Live demo `/demo/table` (one file, made by the real app from the Family Table Pro template with sample dishes; preview mode, so no order or booking is sent; Owner View opens with any 4 digits). It is the first tab in `demos.json` and has its own row `#family-table` on Home and Features, with `img/family-table.mp4`.
 - When the template changes in the Suite, make the demo again so both look the same.
+- `/demo/portfolio` (Studio Portfolio Pro) and `/demo/boutique` (Boutique Pro) are made the same way: the app's own template preview with sample texts filled in, nothing is sent.
