@@ -14,6 +14,7 @@
 - Built-in SEO for every page: title and description, social sharing tags, structured data, sitemap, robots.txt and llms.txt in the export.
 - Strategist Studio: strategy brief, website audit, proposal PDF and a script that explains the page to the client.
 - Interactive first screens: Splash Flavor, Box Builder, Pizza Builder, Plate Carousel, Portfolio Hero and Living Image.
+- Complete Pro websites with their own details form: Family Table Pro (restaurants), Boutique Pro (clothing stores), Studio Portfolio Pro (freelancers).
 - Inspect My Website and Test Website check buttons, forms, cart and phone view before publishing.
 - Owner View: a private dashboard for bookings, orders, prices and stock using a Google Sheet.
 - Editing tools: edit text and images, move and reorder sections, AI assistant, versions and undo.
@@ -29,6 +30,7 @@
 ## Key links
 - Sales page: https://pahinabuilder.com/
 - Pro website samples (live demos): https://pahinabuilder.com/showcase
+- Restaurant sample (Family Table Pro): https://pahinabuilder.com/demo/table
 - Travel agency sample (living 3D sea hero, sky follows the visitor's time): https://amihan-voyages-demo.vercel.app/
 - Resort sample (Grand Resort Pro): https://elanora-resort.vercel.app/
 - Features: https://pahinabuilder.com/features
