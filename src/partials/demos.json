@@ -79,13 +79,13 @@
   "type": "Restaurant website · 7 pages",
   "url": "https://velluto-demo-fawn.vercel.app/",
   "pro": "Pro template: Italian Pizza Pro",
-  "blurb": "Isang fine-dining restaurant site na parang ginastusan ng malaking agency. Pero ang totoong bida: kumikita ito habang tulog ang owner.",
+  "blurb": "A fine-dining restaurant site that looks like a big agency made it. The best part: it takes orders and reservations kahit tulog na ang owner.",
   "points": [
    "7 pages: Home, Our Story, Menu, Chef's Corner, Gallery, Reservations, Visit Us",
-   "124-dish menu na may search at Add to order",
-   "4-step table reservation na may deposit QR at receipt upload",
-   "Bookings at orders diretso sa Google Sheet, may email alert",
-   "Owner View dashboard (demo PIN 2468) at dark/light mode"
+   "124-dish menu with search and Add to order",
+   "4-step table reservation with deposit QR and receipt upload",
+   "Bookings and orders go straight to Google Sheet, with an email alert",
+   "Owner View dashboard (demo PIN 2468) and dark/light mode"
   ]
  },
  {
@@ -94,13 +94,13 @@
   "type": "Café and milk tea website · 4 pages",
   "url": "https://dalbit-cafe.vercel.app/",
   "pro": "Pro template: Milk Tea Pro",
-  "blurb": "Ginawa para sa Gen Z na customer: may galaw, may kulay, at isang tap lang ay naka-order na.",
+  "blurb": "Made for Gen Z customers: it moves, it's colorful, and they can order in a few taps.",
   "points": [
-   "Home, Menu & order, Visit at Owner View",
-   "Flavor switcher: 12 flavors na umiikot ang cup",
-   "72-item menu na may size, flavor at cart",
-   "Order ref at order flow papunta sa owner",
-   "Dark/light mode at chat assistant"
+   "Home, Menu & order, Visit and Owner View",
+   "Flavor switcher: 12 flavors with a spinning cup",
+   "72-item menu with size, flavor and cart",
+   "Order ref and order flow to the owner",
+   "Dark/light mode and chat assistant"
   ]
  },
  {
@@ -109,13 +109,13 @@
   "type": "Real estate website · 10 pages",
   "url": "https://aurum-oak-realty.vercel.app/",
   "pro": "Pro template: Real Estate Pro",
-  "blurb": "Premium real estate site na may sariling AI concierge na naghahanap ng bahay para sa buyer at kumukuha ng lead.",
+  "blurb": "A premium real estate site with its own AI concierge that helps buyers find a home and collects the lead.",
   "points": [
-   "10 pages: listings, property details, sell, financing, agents at iba pa",
-   "AI Concierge na sumasagot sa English o Taglish at kumukuha ng lead",
-   "Property search na may filters at map view",
-   "Viewing scheduler, valuation at financing calculator",
-   "Agent View: leads pipeline at CSV export"
+   "10 pages: listings, property details, sell, financing, agents and more",
+   "AI Concierge that answers in English or Taglish and collects leads",
+   "Property search with filters and map view",
+   "Viewing scheduler, valuation and financing calculator",
+   "Agent View: leads pipeline and CSV export"
   ]
  },
  {
@@ -123,14 +123,14 @@
   "name": "Lumina Grace Christian School",
   "type": "School website · 12 pages",
   "url": "https://lumina-grace-school.vercel.app/",
-  "pro": "Para sa schools · may School Pro sa app",
-  "blurb": "Website ng school na sumasagot sa tanong ng magulang bago pa sila tumawag. Magkano, ano ang kailangan, kailan puwedeng bumisita: nandito na lahat.",
+  "pro": "For schools · School Pro is in the app",
+  "blurb": "A school website that answers parents before they even call. Magkano, what to bring, when to visit: nandito na lahat.",
   "points": [
-   "12 pages: Home, Academics, Admissions, Parents' Corner, Gallery at iba pa",
-   "Fee estimator: level, payment plan at discount, kita agad ang babayaran",
-   "Online enrollment inquiry, campus tour booking at receipt upload",
-   "Admissions Assistant na sumasagot sa English o Taglish at kumukuha ng lead",
-   "Admin View (demo PIN 2468): inquiries, tours, payments at CSV export"
+   "12 pages: Home, Academics, Admissions, Parents' Corner, Gallery and more",
+   "Fee estimator: pick the level, payment plan and discount, and see the total right away",
+   "Online enrollment inquiry, campus tour booking and receipt upload",
+   "Admissions Assistant that answers in English or Taglish and collects leads",
+   "Admin View (demo PIN 2468): inquiries, tours, payments and CSV export"
   ]
  }
 ]
