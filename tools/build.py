@@ -14,6 +14,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
 SITE = 'https://pahinabuilder.com'
 
+# Template numbers shown on every page. Change them here only, then run the build.
+# Counted in the app (Templates tab) on Dec 26, 2026: 92 in all, 23 of them Pro.
+TPL_TOTAL = '90'   # shown as 90+
+TPL_PRO = '23'
+
 def rd(p):
     with open(os.path.join(SRC, p), encoding='utf-8') as f:
         return f.read()
@@ -91,6 +96,7 @@ def showcase(n):
 
 def shortcodes(s):
     s = re.sub(r'\{\{SHOWCASE:(\w+)\}\}', lambda m: showcase(m.group(1)), s)
+    s = s.replace('{{tpl}}', TPL_TOTAL).replace('{{pro}}', TPL_PRO)
     s = re.sub(r'\{\{i:([a-z]+)\}\}', lambda m: icon(m.group(1)), s)
     s = re.sub(r'\{\{cta(?::([^}]*))?\}\}', lambda m: cta(m.group(1)), s)
     return s

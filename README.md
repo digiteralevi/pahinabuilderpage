@@ -11,6 +11,9 @@ Sales funnel site for **Pahina Builder Suite** (https://pahinabuilder.com), mult
 
 Then run `python3 tools/build.py`. It writes index.html, showcase.html, features.html, suite.html, pricing.html, free-course.html, faq.html, thank-you.html and sitemap.xml.
 
+## Template numbers
+- `TPL_TOTAL` and `TPL_PRO` at the top of `tools/build.py` fill `{{tpl}}` and `{{pro}}` on every page. After adding templates to the app, change them there only, then build.
+
 ## Dark by default, and the home hero (Dec 24, 2026, asked for by Levi)
 - `<html data-theme="dark">` in layout.html; the sun/moon button (`.theme-tog`) switches to light and remembers it (`localStorage pb_site_theme`). Dark colors are one block near the end of `assets/site.css` (`html[data-theme=dark]`). In new CSS use the variables (`--card`, `--soft`, `--pri`, `--onpri`), not #fff or #1B1F27.
 - Home hero `#lh` (always dark): `hero-center.mp4` (hello, once), `hero-idle.mp4` (loop), `hero-follow.mp4` (39 single frames, every frame a keyframe: 0 looks left, 20 at you, 38 looks right; the cursor picks the frame), `hero-present.mp4` (mouse on the buy button). Phones: slide a finger on the picture. Reduced motion or data saver: only the picture. Clips are Levi's, from her Cloudinary.
