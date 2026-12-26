@@ -202,8 +202,8 @@
   }
   var gf = $('#gift-form');
   if (gf) gf.addEventListener('submit', function (e) {
-    e.preventDefault(); var em = $('#gift-email').value.trim(), b = $('button', gf); b.disabled = true; b.textContent = 'Sandali lang...';
-    function done() { gf.style.display = 'none'; $('#gift .linkish').style.display = 'none'; $('#gift h3').textContent = 'Pasok ka na!'; $('#gift p').textContent = 'I-check ang email mo in a few minutes para sa Pahina Studio.'; store(GK, 'got'); W.fcTrackEvent('Lead'); setTimeout(function () { closeM(gift); }, 2600); }
+    e.preventDefault(); var em = $('#gift-email').value.trim(), b = $('button', gf); b.disabled = true; b.textContent = 'Sending...';
+    function done() { gf.style.display = 'none'; $('#gift .linkish').style.display = 'none'; $('#gift h3').textContent = "You're in!"; $('#gift p').textContent = 'Check your email in a few minutes for Pahina Studio.'; store(GK, 'got'); W.fcTrackEvent('Lead'); setTimeout(function () { closeM(gift); }, 2600); }
     fetch(HOOK, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'optin', email: em, source: 'Pahina Builder Suite' }) }).then(done).catch(done);
   });
   $$('[data-gift]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); openM('gift'); }); });

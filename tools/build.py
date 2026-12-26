@@ -84,7 +84,7 @@ def showcase(n):
             demos = demos[:int(n)]
     data = json.dumps(demos, ensure_ascii=False).replace('</', '<\\/')
     return ('<div class="sc" data-showcase' + mob + '><div class="sc-tabs" role="tablist" aria-label="Pro website samples"></div>'
-            '<div class="sc-stage"><div class="sc-view glass"><div class="sc-ctrl"><span class="small">Live website ito. Pwede mong i-scroll at i-click.</span>'
+            '<div class="sc-stage"><div class="sc-view glass"><div class="sc-ctrl"><span class="small">This is a live website. Scroll and click around.</span>'
             '<div class="seg"><button type="button" data-mode="desk" aria-pressed="true">{{i:monitor}}Desktop</button><button type="button" data-mode="mob" aria-pressed="false">{{i:phone}}Mobile</button></div></div>'
             '<div class="device desk"><div class="ld">Loading the live website...</div></div></div>'
             '<div class="sc-info glass"></div></div><script type="application/json">' + data + '</script></div>')
@@ -96,7 +96,7 @@ def shortcodes(s):
     return s
 
 NAV = [('index', '/', 'Home'), ('showcase', '/showcase', 'Pro Samples'), ('features', '/features', 'Features'),
-       ('suite', '/suite', 'Business Tools'), ('pricing', '/pricing', 'Presyo'), ('free-course', '/free-course', 'Free Course'), ('faq', '/faq', 'FAQ')]
+       ('suite', '/suite', 'Business Tools'), ('pricing', '/pricing', 'Pricing'), ('free-course', '/free-course', 'Free Course'), ('faq', '/faq', 'FAQ')]
 
 def build():
     layout = rd('partials/layout.html')

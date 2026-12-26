@@ -5,28 +5,28 @@
   "type": "Restaurant website · Set your table",
   "url": "/demo/table",
   "pro": "Pro template: Family Table Pro",
-  "blurb": "Restaurant site na naiikot ang mesa. Nakaupo na ang customer bago pa siya dumating: siya ang magdadagdag ng upuan, pipili ng ulam, at magbo-book.",
+  "blurb": "A restaurant site with a table that spins. Customers get their table ready before they even arrive: they add seats, pick dishes, then book.",
   "points": [
-   "Set your table: dagdag ng upuan at ulam, at makikita kung kasya na sa lahat",
-   "Booking ng table na puwedeng ihanda na ang pagkain bago dumating",
-   "Order para sa pick up, delivery o sa mesa, may GCash at receipt upload",
-   "Page para sa bawat ulam, menu na may search, set meals, events at gallery",
-   "Owner View (demo PIN: kahit anong 4 digits): bookings, orders, presyo at sold out"
+   "Set your table: add seats and dishes, and see if there's enough for everyone",
+   "Table booking, with the option to have the food ready on arrival",
+   "Orders for pick up, delivery or dine-in, with GCash and receipt upload",
+   "A page for every dish, menu with search, set meals, events and gallery",
+   "Owner View (demo PIN: any 4 digits): bookings, orders, prices and sold out"
   ]
  },
  {
   "short": "Theo Marlin · VA Portfolio",
   "name": "Theo Marlin",
-  "type": "VA at freelancer portfolio · 17 pages",
+  "type": "VA and freelancer portfolio · 17 pages",
   "url": "/demo/portfolio",
   "pro": "Pro template: Studio Portfolio Pro",
-  "blurb": "Para sa'yo mismo ito, VA. Ang mga gawa mo, parang palabas sa sinehan. Pag tinanong ka ng \"may portfolio ka ba?\", link na lang ang ise-send mo.",
+  "blurb": "This one is for you, VA. Your work plays like a movie in a cinema. When someone asks \"may portfolio ka ba?\", just send the link.",
   "points": [
-   "Projector screen na nagpe-play ng projects mo, at sumasabay ang ilaw ng kuwarto",
-   "Sariling case study page ang bawat project",
-   "Services, packages at hours estimator",
-   "Booking ng call, ayon sa oras ng client saan man siya",
-   "Project inquiry form at Owner View (demo PIN: kahit anong 4 digits)"
+   "A projector screen that plays your projects, and the room lights follow",
+   "Every project gets its own case study page",
+   "Services, packages and hours estimator",
+   "Call booking that follows the client's time zone",
+   "Project inquiry form and Owner View (demo PIN: any 4 digits)"
   ]
  },
  {
@@ -35,13 +35,13 @@
   "type": "Clothing store website",
   "url": "/demo/boutique",
   "pro": "Pro template: Boutique Pro",
-  "blurb": "Parang pumasok ka talaga sa boutique. Nakasampay ang mga damit, hihilahin mo ang rail, at nagpapalit ang kulay ng pader sa bawat piraso.",
+  "blurb": "It feels like walking into a real boutique. Clothes hang on a rail you can pull, and the wall changes color with every piece.",
   "points": [
-   "Shop, product pages, bag at checkout na may GCash receipt upload",
-   "Size finder, para alam ng buyer ang size niya",
-   "Fitting appointment, lookbook, gift cards at custom orders",
-   "Delivery fees at promo code",
-   "Owner View (demo PIN: kahit anong 4 digits): orders, stock at presyo"
+   "Shop, product pages, bag and checkout with GCash receipt upload",
+   "Size finder, so buyers know their size",
+   "Fitting appointment, lookbook, gift cards and custom orders",
+   "Delivery fees and promo code",
+   "Owner View (demo PIN: any 4 digits): orders, stock and prices"
   ]
  },
  {
@@ -50,13 +50,13 @@
   "type": "Travel agency website · 3D sea hero",
   "url": "https://amihan-voyages-demo.vercel.app/",
   "pro": "Pro template: Amihan Sea Pro",
-  "blurb": "Travel agency site na may gumagalaw na 3D na dagat sa hero. Sumusunod ang langit sa oras ng bisita: umaga, golden hour o gabi na may bituin.",
+  "blurb": "A travel agency site with a moving 3D sea on the first screen. The sky follows the visitor's time: morning, golden hour, or a night full of stars.",
   "points": [
-   "Live sky: nagbabago ang kulay ng buong site depende sa oras ng bisita",
-   "8 tour packages na may filter, presyo at day-by-day itinerary",
-   "Trip finder: saan, kailan at ilang travelers",
-   "Traveler reviews, FAQ at inquiry form para sa custom trip",
-   "Galaw kahit saan: scroll-drawn flight route, 3D tiles at moving ribbon"
+   "Live sky: the whole site changes color with the visitor's time",
+   "8 tour packages with filters, prices and day-by-day itinerary",
+   "Trip finder: where, when and how many travelers",
+   "Traveler reviews, FAQ and inquiry form for custom trips",
+   "Motion everywhere: scroll-drawn flight route, 3D tiles and moving ribbon"
   ]
  },
  {
@@ -65,12 +65,12 @@
   "type": "Resort and restaurant website",
   "url": "https://elanora-resort.vercel.app/",
   "pro": "Pro template: Grand Resort Pro",
-  "blurb": "Resort site na parang five-star: pipili ang guest ng room at dates, magbu-book online, at makikita ng owner ang lahat ng booking sa isang lugar.",
+  "blurb": "A resort site with a five-star feel. Guests pick a room and dates, then book online, and the owner sees every booking in one place.",
   "points": [
-   "Room pages na may photos, presyo at online booking",
-   "Restaurant menu, pool day at events",
-   "Concierge chat na sumasagot sa tanong ng guest",
-   "Owner View (demo PIN 2468): bookings at orders sa isang dashboard"
+   "Room pages with photos, prices and online booking",
+   "Restaurant menu, pool day and events",
+   "Concierge chat that answers guest questions",
+   "Owner View (demo PIN 2468): bookings and orders in one dashboard"
   ]
  },
  {
