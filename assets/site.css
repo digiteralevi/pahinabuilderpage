@@ -424,3 +424,5 @@ html[data-theme=dark] .theme-tog .t-moon,html:not([data-theme=dark]) .theme-tog 
 .world.on small{opacity:1;transition-delay:.35s}
 @media (max-width:640px){.worlds{flex-direction:column;height:560px}.world span{left:16px;right:16px;bottom:14px}}
 .app-vis{max-width:940px;margin:0 auto clamp(48px,6vw,72px)}
+/* Home hero subheadline: big and bright on purpose (Levi, Dec 26, 2026) */
+.lh .lh-sub{font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.35;font-weight:700;color:#fff;margin:16px 0 14px;max-width:30ch;text-wrap:balance}
